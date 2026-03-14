@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>403 - Không có quyền truy cập</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fff8f1;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            box-sizing: border-box;
+        }
+
+        .card {
+            max-width: 520px;
+            background: #fff;
+            border-radius: 18px;
+            padding: 32px;
+            text-align: center;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        h1 {
+            color: #d70018;
+            margin-bottom: 12px;
+        }
+
+        p {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        a {
+            display: inline-block;
+            text-decoration: none;
+            color: #fff;
+            background: #d70018;
+            padding: 12px 20px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h1>403 - Không có quyền truy cập</h1>
+        <p>Tài khoản hiện tại không được phép vào trang này. Hãy quay lại khu vực phù hợp với role của bạn.</p>
+        <a th:href="@{/}">Về trang chủ</a>
+    </div>
+</body>
+
+</html>

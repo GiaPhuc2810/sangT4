@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html('Diem tich luy')}">
+
+<body>
+    <div th:fragment="content">
+        <section style="padding: 24px; max-width: 1000px; margin: 0 auto;">
+            <div style="background: linear-gradient(135deg, #fff3cd, #ffe08a); border-radius: 18px; padding: 24px; margin-bottom: 24px;">
+                <h1 style="margin: 0 0 12px; font-size: 28px;">Điểm tích lũy của bạn</h1>
+                <p style="margin: 0 0 8px;">Tài khoản: <strong th:text="${user.username}">user</strong></p>
+                <p style="margin: 0 0 8px;">Tổng điểm hiện có: <strong th:text="${user.loyaltyPoints + ' điểm'}">0 điểm</strong></p>
+                <p style="margin: 0;">Quy đổi hiện tại: <strong th:text="${user.loyaltyPoints >= 2 ? #numbers.formatDecimal(user.availableVoucherValue, 0, 'COMMA', 0, 'POINT') + 'đ' : 'Chưa đủ 2 điểm để quy đổi'}">0đ</strong></p>
+                <p style="margin: 12px 0 0; color: #7a5d00;">Quy tắc: 2 điểm = 15.000đ.</p>
+            </div>
+
+            <div style="background: #fff; border: 1px solid #eee; border-radius: 14px; overflow: hidden;">
+                <div style="padding: 16px 20px; border-bottom: 1px solid #eee; font-weight: 700;">Lịch sử đơn hàng tích điểm</div>
+
+                <div th:if="${#lists.isEmpty(orders)}" style="padding: 20px; color: #666;">
+                    Chưa có đơn hàng nào được ghi nhận điểm tích lũy.
+                </div>
+
+                <table th:if="${!#lists.isEmpty(orders)}" style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background: #fafafa;">
+                            <th style="padding: 14px; text-align: left;">Mã đơn</th>
+                            <th style="padding: 14px; text-align: left;">Ngày đặt</th>
+                            <th style="padding: 14px; text-align: left;">Trạng thái</th>
+                            <th style="padding: 14px; text-align: right;">Tổng tiền</th>
+                            <th style="padding: 14px; text-align: right;">Điểm nhận</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="order : ${orders}" style="border-top: 1px solid #f1f1f1;">
+                            <td style="padding: 14px;">
+                                <a th:href="@{/order/detail/{id}(id=${order.id})}" th:text="${'#' + order.id}">#1</a>
+                            </td>
+                            <td style="padding: 14px;" th:text="${#temporals.format(order.orderDate, 'dd/MM/yyyy HH:mm')}">14/03/2026</td>
+                            <td style="padding: 14px;" th:text="${order.status}">PAID</td>
+                            <td style="padding: 14px; text-align: right;" th:text="${#numbers.formatDecimal(order.totalAmount, 0, 'COMMA', 0, 'POINT') + 'đ'}">0đ</td>
+                            <td style="padding: 14px; text-align: right;" th:text="${(order.loyaltyPointsGranted ? '+' : '') + order.rewardPoints + ' điểm'}">+0 điểm</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</body>
+
+</html>

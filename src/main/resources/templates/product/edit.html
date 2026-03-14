@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+    th:replace="~{layout :: html(pageTitle=${product.name} + ' - Chinh sua san pham')}" lang="vi">
+
+<body>
+    <div th:fragment="content">
+        <style>
+            .form-container {
+                background: white;
+                border-radius: 15px;
+                padding: 30px;
+                box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+                max-width: 900px;
+                margin: 0 auto;
+            }
+
+            .page-title {
+                background: linear-gradient(135deg, #d70018 0%, #ff6b6b 100%);
+                color: white;
+                padding: 20px;
+                border-radius: 10px;
+                margin-bottom: 30px;
+                text-align: center;
+            }
+
+            .form-control,
+            .form-select {
+                border-radius: 8px;
+                border: 2px solid #e0e0e0;
+                padding: 10px 15px;
+            }
+
+            .btn-submit {
+                background: linear-gradient(135deg, #d70018 0%, #ff6b6b 100%);
+                color: white;
+                padding: 12px 40px;
+                border-radius: 25px;
+                border: none;
+                font-weight: bold;
+            }
+
+            .btn-cancel {
+                background-color: #6c757d;
+                color: white;
+                padding: 12px 40px;
+                border-radius: 25px;
+                text-decoration: none;
+            }
+
+            .image-preview {
+                width: 200px;
+                height: 200px;
+                border: 2px dashed #d70018;
+                border-radius: 10px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin-top: 10px;
+                overflow: hidden;
+            }
+
+            .image-preview img,
+            .current-image {
+                max-width: 100%;
+                max-height: 100%;
+                object-fit: contain;
+            }
+        </style>
+
+        <div class="page-title">
+            <h1><i class="fas fa-edit"></i> Chinh sua san pham</h1>
+        </div>
+
+        <div class="form-container">
+            <form th:action="@{/products/edit/{id}(id=${product.id})}" th:object="${product}" method="post"
+                enctype="multipart/form-data">
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Ten san pham</label>
+                            <input type="text" class="form-control" id="name" th:field="*{name}" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="description" class="form-label">Mo ta san pham</label>
+                            <textarea class="form-control" id="description" th:field="*{description}" rows="4"></textarea>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="price" class="form-label">Gia goc (VND)</label>
+                                <input type="number" class="form-control" id="price" th:field="*{price}" required min="0"
+                                    step="1000">
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="stock" class="form-label">So luong ton kho</label>
+                                <input type="number" class="form-control" id="stock" th:field="*{stock}" min="0">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="category" class="form-label">Danh muc</label>
+                                <select class="form-select" id="category" th:field="*{category}">
+                                    <option value="">-- Chon danh muc --</option>
+                                    <option th:each="cat : ${uniqueCategories}" th:value="${cat}" th:text="${cat}"></option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="brand" class="form-label">Thuong hieu</label>
+                                <select class="form-select" id="brand" th:field="*{brand}">
+                                    <option value="">-- Chon thuong hieu --</option>
+                                    <option th:each="brnd : ${brands}" th:value="${brnd}" th:text="${brnd}"></option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="isPromotion" th:field="*{isPromotion}">
+                                <label class="form-check-label" for="isPromotion">San pham khuyen mai</label>
+                            </div>
+                        </div>
+
+                        <div class="row" id="promotionFields">
+                            <div class="col-md-6 mb-3">
+                                <label for="promotionPrice" class="form-label">Gia khuyen mai (VND)</label>
+                                <input type="number" class="form-control" id="promotionPrice"
+                                    th:field="*{promotionPrice}" min="0" step="1000">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="promotionStock" class="form-label">So luong khuyen mai</label>
+                                <input type="number" class="form-control" id="promotionStock"
+                                    th:field="*{promotionStock}" min="0">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="image" class="form-label">Hinh anh san pham</label>
+                        <div th:if="${product.imagePath != null}" class="mb-2">
+                            <img th:src="${product.imagePath}" th:alt="${product.name}" class="current-image">
+                        </div>
+                        <input type="file" class="form-control" id="image" name="image" accept="image/*"
+                            onchange="previewImage(event)">
+                        <div class="image-preview" id="imagePreview">
+                            <span class="text-muted"><i class="fas fa-image fa-3x"></i></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn-submit"><i class="fas fa-save"></i> Cap nhat san pham</button>
+                    <a href="/products" class="btn-cancel ms-3"><i class="fas fa-times"></i> Huy bo</a>
+                </div>
+            </form>
+        </div>
+
+        <script>
+            function previewImage(event) {
+                const preview = document.getElementById('imagePreview');
+                const file = event.target.files[0];
+
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function (e) {
+                        preview.innerHTML = `<img src="${e.target.result}" alt="Preview">`;
+                    }
+                    reader.readAsDataURL(file);
+                }
+            }
+
+            function togglePromotionFields() {
+                const enabled = document.getElementById('isPromotion').checked;
+                document.getElementById('promotionFields').style.display = enabled ? 'flex' : 'none';
+            }
+
+            document.addEventListener('DOMContentLoaded', function () {
+                togglePromotionFields();
+                document.getElementById('isPromotion').addEventListener('change', togglePromotionFields);
+            });
+        </script>
+    </div>
+</body>
+
+</html>

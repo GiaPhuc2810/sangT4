@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" th:fragment="html(pageTitle)" lang="vi-VN">
+
+<head>
+    <script th:if="${!isLocalhost}"
+        src="/js/dataLayer.js"></script>
+
+
+    <!-- Google Tag Manager -->
+    <script th:if="${!isLocalhost}"
+        src="/js/gtm.js"></script>
+    <!-- End Google Tag Manager -->
+
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+
+    <title th:text="${pageTitle} ?: 'Thegioididong.com - Điện thoại, Laptop, Phụ kiện, Đồng hồ chính hãng'">
+        Thegioididong.com - Điện thoại, Laptop, Phụ kiện, Đồng hồ chính hãng</title>
+    <meta name="keywords"
+        content="Thế giới di động, Thegioididong, điện thoại di động, dtdd, smartphone, tablet, máy tính bảng, laptop, máy tính xách tay, phụ kiện, smartwatch, đồng hồ, tin công nghệ" />
+    <meta name="description"
+        content="Hệ thống bán lẻ điện thoại di động, smartphone, máy tính bảng, tablet, laptop, phụ kiện, smartwatch, đồng hồ chính hãng mới nhất, giá tốt, dịch vụ khách hàng được yêu thích nhất VN" />
+    <meta property="og:title" content="Thegioididong.com - Điện thoại, Laptop, Phụ kiện, Đồng hồ chính hãng" />
+    <meta property="og:description"
+        content="Hệ thống bán lẻ điện thoại di động, smartphone, máy tính bảng, tablet, laptop, phụ kiện, smartwatch, đồng hồ chính hãng mới nhất, giá tốt, dịch vụ khách hàng được yêu thích nhất VN" />
+    <link rel="canonical" href="https://www.thegioididong.com/" />
+    <meta property="og:image" content="https://cdnv2.tgdd.vn/webmwg/2024/ContentMwg/images/default-tgdd.png" />
+
+
+    <meta content="INDEX,FOLLOW" name="robots" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="copyright" content="Công ty Cổ phần Thế Giới Di Động" />
+    <meta name="author" content="Công ty Cổ phần Thế Giới Di Động" />
+    <meta http-equiv="audience" content="General" />
+    <meta name="resource-type" content="Document" />
+    <meta name="distribution" content="Global" />
+    <meta name="revisit-after" content="1 days" />
+    <meta name="GENERATOR" content="Công ty Cổ phần Thế Giới Di Động" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <link href="/favicon_TGDD.ico" rel="shortcut icon" type="image/x-icon" />
+    <link href="/favicon_TGDD.ico" rel="apple-touch-icon" />
+    <link href="/favicon_TGDD.ico" rel="apple-touch-icon-precomposed" />
+    <meta property="og:site_name" content="Thegioididong.com" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="fb:pages" content="214993791879039" />
+    <meta http-equiv="x-dns-prefetch-control" content="on">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body class="layout-locationnew v2024 body-theme-lunaryear">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript th:if="${!isLocalhost}">
+        <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WKQZL8" height="0" width="0"
+            style="display:none;visibility:hidden"></iframe>
+    </noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <div class="header-top-bar">
+        <div class="banner-media">
+            <div class="media-slider" data-size="1">
+                <div class="item" data-background-color="#B40101" data-order="1">
+                    <a aria-label="slide" data-cate="0" data-place="7994" href="https://www.thegioididong.com/flashsale"
+                        onclick="jQuery.ajax({ url: '/bannertracking?bid=108181&r='+ (new Date).getTime(), async: true, cache: false });"><img
+                            width='1200' height='44' loading="lazy" class="lazyload owl-lazy"
+                            data-src="//cdnv2.tgdd.vn/mwg-static/tgdd/Banner/25/28/2528971e6119a5d6b12f5e9b03c11131.png"
+                            alt="Banner top bar"></a>
+                </div>
+            </div>
+            <style>
+                .banner-media {
+                    background-color: #B40101;
+                }
+            </style>
+
+        </div>
+    </div>
+    <header class="header v2024   theme-lunaryear     hasbanner" data-sub="0">
+        <div class="header__top">
+            <div>
+                <a href="/products" class="header__logo" aria-label="logo">
+                    <i class="iconnewglobal-logo"></i>
+                </a>
+
+                <form action="/tim-kiem" onsubmit="return suggestSearch(event);" class="header__search ">
+                    <input id="skw" type="text" class="input-search" onkeyup="suggestSearch(event);"
+                        placeholder="Bạn tìm gì..." name="key" autocomplete="off" maxlength="100">
+                    <button type="submit" aria-label="button suggest search">
+                        <i class="icon-search"></i>
+                    </button>
+                    <div id="search-result"></div>
+                </form>
+                <div class="profile">
+                    <a href="/categories" class="name-order active" style="margin-right: 15px;"
+                        sec:authorize="hasRole('ADMIN')">
+                        <i class="fas fa-tools"></i> Quản lý danh mục
+                    </a>
+                    <a href="/products" class="name-order active" style="margin-right: 15px;"
+                        sec:authorize="hasRole('MANAGER')">
+                        <i class="fas fa-tools"></i> Quản lý sản phẩm
+                    </a>
+                    <a href="/order/list" class="name-order active">
+                        <i class="fas fa-history"></i> Đơn hàng
+                    </a>
+                    <a href="/user/loyalty" class="name-order active" sec:authorize="hasRole('USER')">
+                        <i class="fas fa-coins"></i> Điểm tích lũy
+                    </a>
+                    <a href="/login" class="name-order active" sec:authorize="isAnonymous()">
+                        <i class="fas fa-right-to-bracket"></i> Đăng nhập
+                    </a>
+                    <form th:action="@{/logout}" method="post" sec:authorize="isAuthenticated()"
+                        style="display: inline-block; margin-left: 15px;">
+                        <button type="submit" class="name-order active"
+                            style="background: transparent; border: none; cursor: pointer;">
+                            <i class="fas fa-right-from-bracket"></i> Đăng xuất
+                        </button>
+                    </form>
+                </div>
+                <a href="/cart" class="header__cart menu-info" id="cart-box">
+                    <div class="box-cart">
+                        <i class="iconnewglobal-whitecart"></i>
+                        <span class="cart-number" th:text="${cartCount}">0</span>
+                    </div>
+                    <span>Giỏ hàng</span>
+                    <div class="view-cart">
+                        <span>Đã thêm vào giỏ hàng</span>
+                        <b onclick="window.location.href='/cart'">Xem giỏ hàng</b>
+                    </div>
+                </a>
+                <a href="javascript:;" class="header__address" onclick="OpenLocation()">
+                    <i class="icon-location"></i>
+                    <span>Chọn vị trí để xem giá, thời gian giao:</span>
+
+
+                    <div class="remind_location hide">
+                        <div class="remind_question">
+                            Bạn đang ở tại <b>Hồ Chí Minh</b>?
+                            <p class="remind_change">Sửa</p>
+                        </div>
+
+                        <p class="remind_content">Giá và khuyến mãi đang lấy theo khu vực này.</p>
+                        <div class="remind_btn-close"></div>
+                    </div>
+                    <style>
+
+                    </style>
+                    <script src="/js/location.js"></script>
+
+
+                </a>
+
+
+
+
+            </div>
+        </div>
+        <div class="header__main">
+            <div>
+                <ul class="main-menu">
+                    <li class="">
+                        <a href="/dtdd">
+                            <i>
+                                <img src="https://cdn.tgdd.vn/content/phonne-24x24.png"
+                                    alt="icon &#x110;i&#x1EC7;n tho&#x1EA1;i" />
+                            </i>
+                            <span class="">&#x110;i&#x1EC7;n tho&#x1EA1;i</span>
+                        </a>
+                    </li>
+                    <li class="">
+                        <a href="/laptop">
+                            <i>
+                                <img src="https://cdn.tgdd.vn/content/laptop-24x24.png" alt="icon Laptop" />
+                            </i>
+                            <span class="">Laptop</span>
+                        </a>
+                    </li>
+                    <li class="has-list">
+                        <a href="/phu-kien">
+                            <i>
+                                <img src="https://cdn.tgdd.vn/content/phu-kien-24x24.png"
+                                    alt="icon Ph&#x1EE5; ki&#x1EC7;n" />
+                            </i>
+                            <span class="has-child">Ph&#x1EE5; ki&#x1EC7;n</span>
+                        </a>
+                        <!-- here for category -->
+                        <div class="navmwg" th:if="${categoriesByType != null && !categoriesByType.isEmpty()}">
+                            <div class="item-child" th:each="entry : ${categoriesByType}">
+                                <strong th:text="${entry.key}">Parent Category</strong>
+                                <a th:each="cat : ${entry.value}" th:href="${cat.linkUrl}">
+                                    <img class="lazy-menu" th:src="${cat.iconUrl}" alt="thumb menu" width="25px" />
+                                    <h3 th:text="${cat.name}">Category Name</h3>
+                                    <span class="label-new menuitem_label"
+                                        th:if="${cat.label != null && cat.label != ''}"
+                                        th:text="${cat.label}">Label</span>
+                                </a>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="">
+                        <a href="/dong-ho-thong-minh-ldp">
+                            <i>
+                                <img src="https://cdn.tgdd.vn/content/smartwatch-24x24.png" alt="icon Smartwatch" />
+                            </i>
+                            <span class="">Smartwatch</span>
+                        </a>
+                    </li>
+                    <li class="">
+                        <a href="/dong-ho">
+                            <i>
+                                <img src="https://cdn.tgdd.vn/content/watch-24x24.png"
+                                    alt="icon &#x110;&#x1ED3;ng h&#x1ED3;" />
+                            </i>
+                            <span class="">&#x110;&#x1ED3;ng h&#x1ED3;</span>
+                        </a>
+                    </li>
+                    <li class="">
+                        <a href="/may-tinh-bang">
+                            <i>
+                                <img src="https://cdn.tgdd.vn/content/tablet-24x24.png" alt="icon Tablet" />
+                            </i>
+                            <span class="">Tablet</span>
+                        </a>
+                    </li>
+                    <li class="has-list">
+                        <a href="/may-doi-tra">
+                            <i>
+                                <img src="https://cdn.tgdd.vn/content/may-cu-24x24.png"
+                                    alt="icon M&#xE1;y c&#x169;, Thu c&#x169;" />
+                            </i>
+                            <span class="has-child">M&#xE1;y c&#x169;, Thu c&#x169;</span>
+                        </a>
+                        <div class="navmwg ">
+                            <div class="item-child ">
+                                <strong>
+                                    M&#xE1;y c&#x169;, Thu c&#x169;
+                                </strong>
+                                <a href="/may-doi-tra">
+                                    <img class="lazy-menu"
+                                        data-src="https://cdnv2.tgdd.vn/mwg-static/common/Common/47/1b/471b8073fdb15619b6c958e5316e7f61.png"
+                                        alt="thumb menu" width="25px" />
+                                    <h3>M&#xE1;y c&#x169; gi&#xE1; t&#x1ED1;t</h3>
+                                </a>
+                                <a href="/thu-cu-doi-moi">
+                                    <img class="lazy-menu"
+                                        data-src="https://cdnv2.tgdd.vn/mwg-static/common/Common/4e/b2/4eb2cac00f6019e50875c3d1d4f74d6b.png"
+                                        alt="thumb menu" width="25px" />
+                                    <h3>Thu c&#x169; &#x111;&#x1ED5;i m&#x1EDB;i</h3>
+                                </a>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="has-list">
+                        <a href="/pc-may-in">
+                            <i>
+                                <img src="https://cdn.tgdd.vn/content/PC-24x24.png"
+                                    alt="icon M&#xE0;n h&#xEC;nh, M&#xE1;y in" />
+                            </i>
+                            <span class="has-child">M&#xE0;n h&#xEC;nh, M&#xE1;y in</span>
+                        </a>
+                        <div class="navmwg ">
+                            <div class="item-child ">
+                                <strong>
+                                    PC, M&#xE0;n h&#xEC;nh
+                                </strong>
+                                <a href="/may-tinh-de-ban">
+                                    <img class="lazy-menu"
+                                        data-src="https://cdnv2.tgdd.vn/mwg-static/common/Common/5c/20/5c20902d35f326dc8947e3a6b2adc178.png"
+                                        alt="thumb menu" width="25px" />
+                                    <h3>M&#xE1;y t&#xED;nh &#x111;&#x1EC3; b&#xE0;n</h3>
+                                </a>
+                                <a href="/man-hinh-may-tinh">
+                                    <img class="lazy-menu"
+                                        data-src="https://cdnv2.tgdd.vn/mwg-static/common/Common/b6/76/b676088f8fa091112be65b0b4e8bb786.png"
+                                        alt="thumb menu" width="25px" />
+                                    <h3>M&#xE0;n h&#xEC;nh m&#xE1;y t&#xED;nh</h3>
+                                </a>
+                                <a href="/gia-treo-man-hinh">
+                                    <img class="lazy-menu"
+                                        data-src="https://cdnv2.tgdd.vn/mwg-static/common/Common/89/ab/89abcd01f43ef18e354c11d4e58d026e.png"
+                                        alt="thumb menu" width="25px" />
+                                    <h3>Gi&#xE1; treo m&#xE0;n h&#xEC;nh</h3>
+                                </a>
+                                <a href="/may-choi-game-cam-tay">
+                                    <img class="lazy-menu"
+                                        data-src="https://cdnv2.tgdd.vn/mwg-static/common/Common/6b/08/6b08326eb6783191ab1b32080618a663.png"
+                                        alt="thumb menu" width="25px" />
+                                    <h3>M&#xE1;y ch&#x1A1;i game</h3>
+                                </a>
+                                <a href="/bo-luu-dien">
+                                    <img class="lazy-menu"
+                                        data-src="https://cdnv2.tgdd.vn/mwg-static/tgdd/Common/d9/00/d900a20aec787d7c0fcea0e74d076529.png"
+                                        alt="thumb menu" width="25px" />
+                                    <h3>B&#x1ED9; l&#x1B0;u &#x111;i&#x1EC7;n</h3>
+                                </a>
+                                <a href="/thiet-bi-ma-vach">
+                                    <img class="lazy-menu"
+                                        data-src="https://cdnv2.tgdd.vn/mwg-static/tgdd/Common/ce/8d/ce8d96a261ef112958d47f85d6de4816.png"
+                                        alt="thumb menu" width="25px" />
+                                    <h3>M&#xE1;y qu&#xE9;t m&#xE3; v&#x1EA1;ch</h3>
+                                    <span class="label-new menuitem_label">M&#x1EDB;i</span>
+                                </a>
+                                <a href="/phan-mem">
+                                    <img class="lazy-menu"
+                                        data-src="https://cdnv2.tgdd.vn/mwg-static/common/Common/bb/07/bb07512d2429a1b38cedd20b750b734c.png"
+                                        alt="thumb menu" width="25px" />
+                                    <h3>Ph&#x1EA7;n m&#x1EC1;m</h3>
+                                </a>
+                            </div>
+                            <div class="item-child ">
+                                <strong>
+                                    M&#xE1;y in, M&#x1EF1;c in
+                                </strong>
+                                <a href="/muc-in">
+                                    <img class="lazy-menu"
+                                        data-src="https://cdnv2.tgdd.vn/mwg-static/common/Common/38/76/3876a43c46810299826ada7874b1cf6b.png"
+                                        alt="thumb menu" width="25px" />
+                                    <h3>M&#x1EF1;c in</h3>
+                                </a>
+                                <a href="/may-in">
+                                    <img class="lazy-menu"
+                                        data-src="https://cdnv2.tgdd.vn/mwg-static/common/Common/24/b3/24b303278d3d03de8b3fa3a31c2a1820.png"
+                                        alt="thumb menu" width="25px" />
+                                    <h3>M&#xE1;y in</h3>
+                                </a>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="has-list">
+                        <a href="/sim-so-dep">
+                            <i>
+                                <img src="https://cdn.tgdd.vn/content/sim-24x24.png"
+                                    alt="icon Sim, Th&#x1EBB; c&#xE0;o" />
+                            </i>
+                            <span class="has-child">Sim, Th&#x1EBB; c&#xE0;o</span>
+                        </a>
+                        <div class="navmwg limit-width">
+                            <div class="item-child no-child-final">
+                                <a href="/sim-so-dep">
+                                    <img class="lazy-menu"
+                                        data-src="https://cdnv2.tgdd.vn/mwg-static/common/Common/54/96/54965e9976059f689c8905bfa5696b61.png"
+                                        alt="thumb menu" width="25px" />
+                                    <h3>Sim, th&#x1EBB; c&#xE0;o</h3>
+                                </a>
+                            </div>
+                            <div class="item-child no-child-final">
+                                <a href="/phan-mem-esim-du-lich">
+                                    <img class="lazy-menu"
+                                        data-src="https://cdnv2.tgdd.vn/mwg-static/common/Common/5a/48/5a48d18da9b8282909939cfbd156ef1a.png"
+                                        alt="thumb menu" width="25px" />
+                                    <h3>eSim du l&#x1ECB;ch</h3>
+                                </a>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="has-list">
+                        <a href="/tien-ich/thanh-toan-tra-gop">
+                            <i>
+                                <img src="https://cdn.tgdd.vn/content/tien-ich-24x24.png"
+                                    alt="icon D&#x1ECB;ch v&#x1EE5; ti&#x1EC7;n &#xED;ch" />
+                            </i>
+                            <span class="has-child">D&#x1ECB;ch v&#x1EE5; ti&#x1EC7;n &#xED;ch</span>
+                        </a>
+                        <div class="navmwg ">
+                            <div class="item-child ">
+                                <strong>
+                                    Thanh to&#xE1;n h&#xF3;a &#x111;&#x1A1;n
+                                </strong>
+                                <a href="/tien-ich/thanh-toan-tra-gop">
+                                    <img class="lazy-menu"
+                                        data-src="https://cdnv2.tgdd.vn/mwg-static/common/Common/61/b6/61b6e80c07684c4846aeff658fdba88a.png"
+                                        alt="thumb menu" width="25px" />
+                                    <h3>&#x110;&#xF3;ng ti&#x1EC1;n tr&#x1EA3; g&#xF3;p</h3>
+                                </a>
+                                <a href="/tien-ich/thanh-toan-tien-dien">
+                                    <img class="lazy-menu"
+                                        data-src="https://cdnv2.tgdd.vn/mwg-static/common/Common/8e/96/8e9685acf415892e991723bd885a7696.png"
+                                        alt="thumb menu" width="25px" />
+                                    <h3>&#x110;&#xF3;ng ti&#x1EC1;n &#x111;i&#x1EC7;n</h3>
+                                </a>
+                                <a href="/tien-ich/thanh-toan-tien-nuoc">
+                                    <img class="lazy-menu"
+                                        data-src="https://cdnv2.tgdd.vn/mwg-static/common/Common/43/fb/43fb3b248d0417ac1936c21ba9c03aef.png"
+                                        alt="thumb menu" width="25px" />
+                                    <h3>&#x110;&#xF3;ng ti&#x1EC1;n n&#x1B0;&#x1EDB;c</h3>
+                                </a>
+                                <a href="/tien-ich/thanh-toan-internet-fpt">
+                                    <img class="lazy-menu"
+                                        data-src="https://cdnv2.tgdd.vn/mwg-static/common/Common/09/93/099365b9fef8ff95bd19d85d84f528bc.png"
+                                        alt="thumb menu" width="25px" />
+                                    <h3>&#x110;&#xF3;ng ti&#x1EC1;n NET FPT</h3>
+                                </a>
+                                <a href="/tien-ich/thanh-toan-internet-vnpt">
+                                    <img class="lazy-menu"
+                                        data-src="https://cdnv2.tgdd.vn/mwg-static/common/Common/d0/6c/d06c8a333e6bb746786858b56d8881cd.png"
+                                        alt="thumb menu" width="25px" />
+                                    <h3>&#x110;&#xF3;ng ti&#x1EC1;n net, c&#xE1;p VNPT</h3>
+                                </a>
+                                <a href="/tien-ich/thanh-toan-ve-tau-xe">
+                                    <img class="lazy-menu"
+                                        data-src="https://cdnv2.tgdd.vn/mwg-static/tgdd/Common/9c/79/9c79d46ccb9d986fccb55182de2f1c4c.png"
+                                        alt="thumb menu" width="25px" />
+                                    <h3>Thu v&#xE9; t&#xE0;u, xe, m&#xE1;y bay</h3>
+                                </a>
+                            </div>
+                            <div class="item-child ">
+                                <strong>
+                                    B&#x1EA3;o h&#xE0;nh - B&#x1EA3;o hi&#x1EC3;m
+                                </strong>
+                                <a href="/tien-ich/bao-hiem-o-to-xe-may">
+                                    <img class="lazy-menu"
+                                        data-src="https://cdnv2.tgdd.vn/mwg-static/common/Common/38/7a/387aa99478d8e608e234bb979b8835f9.png"
+                                        alt="thumb menu" width="25px" />
+                                    <h3>B&#x1EA3;o hi&#x1EC3;m xe m&#xE1;y - &#xD4; t&#xF4;</h3>
+                                </a>
+                                <a href="/tin-tuc/mua-bhyt-va-bhxh-tu-nguyen-den-ngay-tgdd-1569486">
+                                    <img class="lazy-menu"
+                                        data-src="https://cdnv2.tgdd.vn/mwg-static/tgdd/Common/35/21/3521d9122915926b55c27bf8a44f80bd.png"
+                                        alt="thumb menu" width="25px" />
+                                    <h3>&#x110;&#xF3;ng BHYT- BHXH</h3>
+                                </a>
+                                <a href="/tin-tuc/vay-tien-mat-tren-app-qua-tang-vip-han-muc-den-50-trieu-1587743">
+                                    <img class="lazy-menu"
+                                        data-src="https://cdnv2.tgdd.vn/mwg-static/common/Common/31/38/313842967f3eb51dca294a6af3d36e2e.png"
+                                        alt="thumb menu" width="25px" />
+                                    <h3>Vay ti&#x1EC1;n m&#x1EB7;t CAKE</h3>
+                                </a>
+                                <a href="/tin-tuc/vay-tieu-dung-qua-app-ngan-hang-cathay-united-bank-1570518">
+                                    <img class="lazy-menu"
+                                        data-src="https://cdnv2.tgdd.vn/mwg-static/common/Common/f9/a7/f9a7165adf02fa6ab3549395dfae0812.png"
+                                        alt="thumb menu" width="25px" />
+                                    <h3>Vay ti&#x1EC1;n m&#x1EB7;t CATHAY</h3>
+                                </a>
+                                <a
+                                    href="/tin-tuc/tat-tan-tat-ve-chinh-sach-bao-hiem-roi-vo-bao-hanh-mo-rong-bao-hanh-1-doi-1-tai-tgdd-1567763#hmenuid1:~:text=%C4%91%C3%A3i%20%C4%91%E1%BA%B7c%20bi%E1%BB%87t!-,B%E1%BA%A3o%20hi%E1%BB%83m%20r%C6%A1i%20v%E1%BB%A1,-1.%20S%E1%BA%A3n%20ph%E1%BA%A9m">
+                                    <img class="lazy-menu"
+                                        data-src="https://cdnv2.tgdd.vn/mwg-static/common/Common/50/35/5035a1e6cb76425d7cd748f81481b567.png"
+                                        alt="thumb menu" width="25px" />
+                                    <h3>B&#x1EA3;o h&#xE0;nh r&#x1A1;i v&#x1EE1;</h3>
+                                </a>
+                                <a
+                                    href="/tin-tuc/tat-tan-tat-ve-chinh-sach-bao-hiem-roi-vo-bao-hanh-mo-rong-bao-hanh-1-doi-1-tai-tgdd-1567763#hmenuid1:~:text=7%20%26%20ch%E1%BB%A7%20nh%E1%BA%ADt).-,B%E1%BA%A3o%20h%C3%A0nh%20m%E1%BB%9F%20r%E1%BB%99ng,-1.%20S%E1%BA%A3n%20ph%E1%BA%A9m">
+                                    <img class="lazy-menu"
+                                        data-src="https://cdnv2.tgdd.vn/mwg-static/common/Common/cc/53/cc53c60cef74387bb822863b59f20f53.png"
+                                        alt="thumb menu" width="25px" />
+                                    <h3>B&#x1EA3;o h&#xE0;nh m&#x1EDF; r&#x1ED9;ng</h3>
+                                </a>
+                                <a
+                                    href="/tin-tuc/tat-tan-tat-ve-chinh-sach-bao-hiem-roi-vo-bao-hanh-mo-rong-bao-hanh-1-doi-1-tai-tgdd-1567763#hmenuid1:~:text=7%20%26%20ch%E1%BB%A7%20nh%E1%BA%ADt).-,B%E1%BA%A3o%20h%C3%A0nh%201%20%C4%91%E1%BB%95i%201,-1.%20S%E1%BA%A3n%20ph%E1%BA%A9m">
+                                    <img class="lazy-menu"
+                                        data-src="https://cdnv2.tgdd.vn/mwg-static/common/Common/31/4f/314fcd2f5d051e956671fc69d86547ed.png"
+                                        alt="thumb menu" width="25px" />
+                                    <h3>B&#x1EA3;o h&#xE0;nh 1 &#x111;&#x1ED5;i 1</h3>
+                                </a>
+                            </div>
+                            <div class="item-child ">
+                                <strong>
+                                    Ti&#x1EC7;n &#xED;ch vi&#x1EC5;n th&#xF4;ng
+                                </strong>
+                                <a href="/tien-ich/goi-cuoc-data">
+                                    <img class="lazy-menu"
+                                        data-src="https://cdnv2.tgdd.vn/mwg-static/common/Common/34/92/349219728cb261aa4355e65b8eb600f8.png"
+                                        alt="thumb menu" width="25px" />
+                                    <h3>Mua g&#xF3;i data 3G, 4G</h3>
+                                </a>
+                                <a href="/tien-ich/nap-tien-dien-thoai">
+                                    <img class="lazy-menu"
+                                        data-src="https://cdnv2.tgdd.vn/mwg-static/common/Common/f5/c7/f5c7e0f1d65e60f1b832eddcbc8dc2ad.png"
+                                        alt="thumb menu" width="25px" />
+                                    <h3>N&#x1EA1;p ti&#x1EC1;n tr&#x1EA3; tr&#x1B0;&#x1EDB;c</h3>
+                                </a>
+                                <a href="/tien-ich/nap-tien-dien-thoai-tra-sau">
+                                    <img class="lazy-menu"
+                                        data-src="https://cdnv2.tgdd.vn/mwg-static/common/Common/fe/34/fe34312d302d489162e7bae030515363.png"
+                                        alt="thumb menu" width="25px" />
+                                    <h3>N&#x1EA1;p ti&#x1EC1;n tr&#x1EA3; sau</h3>
+                                </a>
+                                <a href="/tien-ich/the-cao-game">
+                                    <img class="lazy-menu"
+                                        data-src="https://cdnv2.tgdd.vn/mwg-static/common/Common/b2/13/b2135863df0735405d466c06222b45ab.png"
+                                        alt="thumb menu" width="25px" />
+                                    <h3>Th&#x1EBB; c&#xE0;o game</h3>
+                                </a>
+                                <a href="/tien-ich/the-cao-dien-thoai">
+                                    <img class="lazy-menu"
+                                        data-src="https://cdnv2.tgdd.vn/mwg-static/common/Common/d1/4b/d14bc733f4e33f0299e0041668493f1d.png"
+                                        alt="thumb menu" width="25px" />
+                                    <h3>Th&#x1EBB; c&#xE0;o &#x111;i&#x1EC7;n tho&#x1EA1;i</h3>
+                                </a>
+                            </div>
+                            <div class="item-child ">
+                                <strong>
+                                    Ti&#x1EC7;n &#xED;ch kh&#xE1;c
+                                </strong>
+                                <a href="/dat-ve-may-bay">
+                                    <img class="lazy-menu"
+                                        data-src="https://cdnv2.tgdd.vn/mwg-static/tgdd/Common/00/72/0072d5344481e8f27a3f7dc0d3037a04.png"
+                                        alt="thumb menu" width="25px" />
+                                    <h3>&#x110;&#x1EB7;t v&#xE9; m&#xE1;y bay</h3>
+                                </a>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </header>
+    <div class="header-overlay">
+        <div><a href="javascript:;">X</a></div>
+    </div>
+
+
+    <div class="header-mask"></div>
+
+    <div class="popupPMH"></div>
+
+
+
+    <div class="locationbox__overlay"></div>
+
+    <div class="locationbox-v2 v2024 has-suggest-address v2025">
+
+
+        <div class="locationbox__item locationbox__item--right">
+            <div class="top-location">
+                <b>Chọn địa chỉ nhận hàng</b>
+                <p class="full-location">
+                    <span class="choose-text hide">Khu vực đã chọn</span>
+                    <span class="fulladdress-v2 hide"></span>
+                    <a href="javascript:;" class="resetLocation hide" onclick="changeLocation()">
+                        Thiáº¿t láº­p láº¡i
+                    </a>
+                </p>
+                <a class="cls-location" href="javascript:;" onclick="closeLocation()"><i class="close-symbol"></i></a>
+                <div class="parentBack">
+                    <a class="cls-back" href="javascript:;"></a>
+                </div>
+            </div>
+
+            <div class="location-select">
+                <div class="location-milestone hide">
+                    <i class="step-province"></i>
+                    <i class="row-select"></i>
+                    <i class="step-ward"></i>
+                </div>
+                <div class="lst-tab hide location-v4">
+                    <a href="javascript:;" data-list="#lst-prov" class="active" onclick="changeLocationTab($(this))">
+                        <div class="title-prov">Chọn Tỉnh/Thành</div>
+                        <span class="txt-prov-old">Vui lòng chọn Tỉnh/Thành bên dưới</span>
+                    </a>
+                    <a href="javascript:;" data-list="#lst-ward" class="disable" onclick="changeLocationTab($(this))">
+                        <div class="title-ward">Chọn Phường/Xã</div>
+                        <span class="txt-ward-old hide">Vui lòng chọn Phường/Xã bên dưới</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="location-search hide">
+                <i class="icon-search"></i>
+                <input onkeyup="suggestLocation(event);" id="locationSearch" name="locationSearch"
+                    placeholder="Tìm nhanh tỉnh thành, phường xã" />
+                <a href="javascript:;" class="clear-searchbox" onclick="clearSearchBox()">
+                    <span class="box-relative"><i class="close-itemv3"></i></span>
+                </a>
+            </div>
+
+            <strong class="choose-province__diffence hide"><span>Thay đổi địa chỉ khác
+                    &nbsp;&nbsp;&nbsp;</span></strong>
+            <div class="location-suggestaddress">
+                <i class="icon-search"></i>
+                <input onkeyup="suggestAddress(event);" id="locationSuggestAddress" name="locationSuggestAddress"
+                    placeholder="Nhập địa chỉ (Tòa nhà, Số nhà, Tên đường,...) để gợi ý" />
+
+                <a href="javascript:;" class="clear-suggestaddress" onclick="clearSuggestAddress()">
+                    <span class="box-relative"><i class="close-itemv3"></i></span>
+                </a>
+            </div>
+        </div>
+
+        <div class="listing-location">
+            <div id="suggest-location"></div>
+
+            <div id="suggest-address" style="display:block;">
+                <div class="choose-province"><span>Hoáº·c</span></div>
+                <a href="javascript:;" class="suggest-address-notfound">
+                    Chọn địa chỉ
+                    <span>Nhập địa chỉ theo Tỉnh/TP, Phường/Xã</span>
+                </a>
+                <ul class="suggest-location"></ul>
+                <input type="hidden" name="suggest-address-ss" value="">
+            </div>
+
+            <img class="img-location" src="https://cdnv2.tgdd.vn/mwg-static/common/sample/bro638962249653176064.png" />
+            <div class="search-not-found hide">
+                <img class="img-not-found"
+                    src="https://cdnv2.tgdd.vn/mwg-static/common/sample/no%20result638962242315596375.png"
+                    alt="not found" />
+                <h3>KhÃ´ng tÃ¬m tháº¥y káº¿t quáº£ phÃ¹ há»£p</h3>
+                <span>Hãy thử lại với từ khoá khác</span>
+            </div>
+
+            <div id="lst-prov" class="lst-location hide">
+
+                <div class="listing-locale">
+                    <ul>
+                        <li>
+                            <a class="province-name" data-value="1027" href="javascript:;"
+                                onclick="changePoupProvinceV4(1027, this)">
+                                Th&#xE0;nh ph&#x1ED1; H&#x1ED3; Ch&#xED; Minh
+                                <span class="province-name-old">H&#x1ED3; Ch&#xED; Minh, B&#xEC;nh D&#x1B0;&#x1A1;ng,
+                                    B&#xE0; R&#x1ECB;a - V&#x169;ng T&#xE0;u</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="province-name" data-value="1000" href="javascript:;"
+                                onclick="changePoupProvinceV4(1000, this)">
+                                Th&#xE0;nh ph&#x1ED1; H&#xE0; N&#x1ED9;i
+                                <span class="province-name-old"></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="province-name" data-value="1020" href="javascript:;"
+                                onclick="changePoupProvinceV4(1020, this)">
+                                Th&#xE0;nh ph&#x1ED1; &#x110;&#xE0; N&#x1EB5;ng
+                                <span class="province-name-old">Qu&#x1EA3;ng Nam, &#x110;&#xE0; N&#x1EB5;ng</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="province-name" data-value="1031" href="javascript:;"
+                                onclick="changePoupProvinceV4(1031, this)">
+                                T&#x1EC9;nh An Giang
+                                <span class="province-name-old">An Giang, Ki&#xEA;n Giang</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="province-name" data-value="1010" href="javascript:;"
+                                onclick="changePoupProvinceV4(1010, this)">
+                                T&#x1EC9;nh B&#x1EAF;c Ninh
+                                <span class="province-name-old">B&#x1EAF;c Giang, B&#x1EAF;c Ninh</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="province-name" data-value="1033" href="javascript:;"
+                                onclick="changePoupProvinceV4(1033, this)">
+                                T&#x1EC9;nh C&#xE0; Mau
+                                <span class="province-name-old">B&#x1EA1;c Li&#xEA;u, C&#xE0; Mau</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="province-name" data-value="1032" href="javascript:;"
+                                onclick="changePoupProvinceV4(1032, this)">
+                                Th&#xE0;nh ph&#x1ED1; C&#x1EA7;n Th&#x1A1;
+                                <span class="province-name-old">S&#xF3;c Tr&#x103;ng, C&#x1EA7;n Th&#x1A1;, H&#x1EAD;u
+                                    Giang</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="province-name" data-value="1001" href="javascript:;"
+                                onclick="changePoupProvinceV4(1001, this)">
+                                T&#x1EC9;nh Cao B&#x1EB1;ng
+                                <span class="province-name-old"></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="province-name" data-value="1024" href="javascript:;"
+                                onclick="changePoupProvinceV4(1024, this)">
+                                T&#x1EC9;nh &#x110;&#x1EAF;k L&#x1EAF;k
+                                <span class="province-name-old">&#x110;&#x1EAF;k L&#x1EAF;k, Ph&#xFA; Y&#xEA;n</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="province-name" data-value="1003" href="javascript:;"
+                                onclick="changePoupProvinceV4(1003, this)">
+                                T&#x1EC9;nh &#x110;i&#x1EC7;n Bi&#xEA;n
+                                <span class="province-name-old"></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="province-name" data-value="1026" href="javascript:;"
+                                onclick="changePoupProvinceV4(1026, this)">
+                                T&#x1EC9;nh &#x110;&#x1ED3;ng Nai
+                                <span class="province-name-old">B&#xEC;nh Ph&#x1B0;&#x1EDB;c, &#x110;&#x1ED3;ng
+                                    Nai</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="province-name" data-value="1029" href="javascript:;"
+                                onclick="changePoupProvinceV4(1029, this)">
+                                T&#x1EC9;nh &#x110;&#x1ED3;ng Th&#xE1;p
+                                <span class="province-name-old">Ti&#x1EC1;n Giang, &#x110;&#x1ED3;ng Th&#xE1;p</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="province-name" data-value="1022" href="javascript:;"
+                                onclick="changePoupProvinceV4(1022, this)">
+                                T&#x1EC9;nh Gia Lai
+                                <span class="province-name-old">Gia Lai, B&#xEC;nh &#x110;&#x1ECB;nh</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="province-name" data-value="1017" href="javascript:;"
+                                onclick="changePoupProvinceV4(1017, this)">
+                                T&#x1EC9;nh H&#xE0; T&#x129;nh
+                                <span class="province-name-old"></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="province-name" data-value="1012" href="javascript:;"
+                                onclick="changePoupProvinceV4(1012, this)">
+                                Th&#xE0;nh ph&#x1ED1; H&#x1EA3;i Ph&#xF2;ng
+                                <span class="province-name-old">H&#x1EA3;i D&#x1B0;&#x1A1;ng, H&#x1EA3;i
+                                    Ph&#xF2;ng</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="province-name" data-value="1019" href="javascript:;"
+                                onclick="changePoupProvinceV4(1019, this)">
+                                Th&#xE0;nh ph&#x1ED1; Hu&#x1EBF;
+                                <span class="province-name-old"></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="province-name" data-value="1013" href="javascript:;"
+                                onclick="changePoupProvinceV4(1013, this)">
+                                T&#x1EC9;nh H&#x1B0;ng Y&#xEA;n
+                                <span class="province-name-old">Th&#xE1;i B&#xEC;nh, H&#x1B0;ng Y&#xEA;n</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="province-name" data-value="1023" href="javascript:;"
+                                onclick="changePoupProvinceV4(1023, this)">
+                                T&#x1EC9;nh Kh&#xE1;nh H&#xF2;a
+                                <span class="province-name-old">Kh&#xE1;nh H&#xF2;a, Ninh Thu&#x1EAD;n</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="province-name" data-value="1004" href="javascript:;"
+                                onclick="changePoupProvinceV4(1004, this)">
+                                T&#x1EC9;nh Lai Ch&#xE2;u
+                                <span class="province-name-old"></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="province-name" data-value="1025" href="javascript:;"
+                                onclick="changePoupProvinceV4(1025, this)">
+                                T&#x1EC9;nh L&#xE2;m &#x110;&#x1ED3;ng
+                                <span class="province-name-old">L&#xE2;m &#x110;&#x1ED3;ng, &#x110;&#x1EAF;k N&#xF4;ng,
+                                    B&#xEC;nh Thu&#x1EAD;n</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="province-name" data-value="1008" href="javascript:;"
+                                onclick="changePoupProvinceV4(1008, this)">
+                                T&#x1EC9;nh L&#x1EA1;ng S&#x1A1;n
+                                <span class="province-name-old"></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="province-name" data-value="1006" href="javascript:;"
+                                onclick="changePoupProvinceV4(1006, this)">
+                                T&#x1EC9;nh L&#xE0;o Cai
+                                <span class="province-name-old">L&#xE0;o Cai, Y&#xEA;n B&#xE1;i</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="province-name" data-value="1016" href="javascript:;"
+                                onclick="changePoupProvinceV4(1016, this)">
+                                T&#x1EC9;nh Ngh&#x1EC7; An
+                                <span class="province-name-old"></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="province-name" data-value="1014" href="javascript:;"
+                                onclick="changePoupProvinceV4(1014, this)">
+                                T&#x1EC9;nh Ninh B&#xEC;nh
+                                <span class="province-name-old">Nam &#x110;&#x1ECB;nh, Ninh B&#xEC;nh, H&#xE0;
+                                    Nam</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="province-name" data-value="1011" href="javascript:;"
+                                onclick="changePoupProvinceV4(1011, this)">
+                                T&#x1EC9;nh Ph&#xFA; Th&#x1ECD;
+                                <span class="province-name-old">H&#xF2;a B&#xEC;nh, V&#x129;nh Ph&#xFA;c, Ph&#xFA;
+                                    Th&#x1ECD;</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="province-name" data-value="1021" href="javascript:;"
+                                onclick="changePoupProvinceV4(1021, this)">
+                                T&#x1EC9;nh Qu&#x1EA3;ng Ng&#xE3;i
+                                <span class="province-name-old">Qu&#x1EA3;ng Ng&#xE3;i, Kon Tum</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="province-name" data-value="1009" href="javascript:;"
+                                onclick="changePoupProvinceV4(1009, this)">
+                                T&#x1EC9;nh Qu&#x1EA3;ng Ninh
+                                <span class="province-name-old"></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="province-name" data-value="1018" href="javascript:;"
+                                onclick="changePoupProvinceV4(1018, this)">
+                                T&#x1EC9;nh Qu&#x1EA3;ng Tr&#x1ECB;
+                                <span class="province-name-old">Qu&#x1EA3;ng B&#xEC;nh, Qu&#x1EA3;ng Tr&#x1ECB;</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="province-name" data-value="1005" href="javascript:;"
+                                onclick="changePoupProvinceV4(1005, this)">
+                                T&#x1EC9;nh S&#x1A1;n La
+                                <span class="province-name-old"></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="province-name" data-value="1028" href="javascript:;"
+                                onclick="changePoupProvinceV4(1028, this)">
+                                T&#x1EC9;nh T&#xE2;y Ninh
+                                <span class="province-name-old">Long An, T&#xE2;y Ninh</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="province-name" data-value="1007" href="javascript:;"
+                                onclick="changePoupProvinceV4(1007, this)">
+                                T&#x1EC9;nh Th&#xE1;i Nguy&#xEA;n
+                                <span class="province-name-old">Th&#xE1;i Nguy&#xEA;n, B&#x1EAF;c K&#x1EA1;n</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="province-name" data-value="1015" href="javascript:;"
+                                onclick="changePoupProvinceV4(1015, this)">
+                                T&#x1EC9;nh Thanh H&#xF3;a
+                                <span class="province-name-old"></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="province-name" data-value="1002" href="javascript:;"
+                                onclick="changePoupProvinceV4(1002, this)">
+                                T&#x1EC9;nh Tuy&#xEA;n Quang
+                                <span class="province-name-old">H&#xE0; Giang, Tuy&#xEA;n Quang</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="province-name" data-value="1030" href="javascript:;"
+                                onclick="changePoupProvinceV4(1030, this)">
+                                T&#x1EC9;nh V&#x129;nh Long
+                                <span class="province-name-old">V&#x129;nh Long, Tr&#xE0; Vinh, B&#x1EBF;n Tre</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <a href="javascript:;" class="suggest-address-back">Nhập bằng gợi ý địa chỉ</a>
+
+
+            </div>
+
+            <div id="lst-ward" class="lst-location hide">
+            </div>
+
+            <div id="lst-address" class="lst-location hide">
+                <span>Số nhà, tên đường</span>
+                <input type="text" id="hdLocationAddress" name="hdLocationAddress" onkeyup="getLocationAddress(true)"
+                    maxlength="255" value="" placeholder="Nhập số nhà, tên đường" autocomplete="off" />
+                <span class="addressErr">Vui lòng cho Th&#x1EBF; Gi&#x1EDB;i Di &#x110;&#x1ED9;ng biết số nhà, tên đường
+                    để thuận tiện giao hàng cho quý khách.</span>
+                <label>Vui lòng nhập địa chỉ số nhà, tên đường để giao hàng.</label>
+            </div>
+
+            <div class="locationDefault hide">
+                <div>Đặt làm địa chỉ mặc định</div>
+                <div>
+                    <label class="switch">
+                        <input type="checkbox" id="chkLocationDefault">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="location-confirm hide">
+            <a href="javascript:;" onclick="locationConfirmV4()">Xác nhận địa chỉ</a>
+        </div>
+
+
+        <input type="hidden" id="hdLocationAddressId" value="-1">
+        <input type="hidden" id="hdLocationProvinceId" value="0">
+        <input type="hidden" id="hdLocationFullAddress" value="">
+        <input type="hidden" id="hdLocationWardId" value="0">
+        <input type="hidden" id="hdLocationDefault" value="false">
+        <b id="h-provincename" style="display:none!important" data-provinceid="0"></b>
+
+        <div class="locationbox__address">
+            <a href="javascript:;" onclick="closeLocation()"><i class="close-symbol"></i></a>
+            <b>ThÃ´ng tin giao hÃ ng</b>
+            <ul></ul>
+            <a href="javascript:;" class="btn-add">Thêm thông tin địa chỉ giao hàng mới</a>
+            <a href="javascript:;" class="btn-confirm" onclick="locationConfirmV4()">XÃ¡c nháº­n</a>
+            <div class="la-delete">
+                <div>
+                    <img src="//cdnv2.tgdd.vn/webmwg/2024/ContentMwg/images/icon-warning-red.png" />
+                    <b>Xóa địa chỉ</b>
+                    <span>Bạn có chắc chắn muốn xóa địa chỉ này không?</span>
+                    <a href="javascript:;" class="btn-delete-cancel">Há»§y</a>
+                    <a href="javascript:;" class="btn-delete-confirm" onclick="deleteAddress()">XÃ³a</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="locationbox__popup new-popup hide" id="lc_pop--sugg">
+        <div class="locationbox__popup--cnt locationbox__popup--suggestion new-locale">
+            <div class="flex-block">
+                <i class="icon-location"></i>
+                <p>
+                    Hãy chọn <b>địa chỉ cụ thể</b> để chúng tôi cung cấp
+                    <b>chÃ­nh xÃ¡c</b>
+                    gi&#xE1; v&#xE0; khuy&#x1EBF;n m&#xE3;i
+                </p>
+            </div>
+            <div class="btn-block">
+                <a href="javascript:;" class="btn-location" onclick="OpenLocation()"><b>Chọn địa chỉ</b></a>
+                <a href="javascript:;" class="btn-location gray" onclick="SkipLocation()"><b>Đóng</b></a>
+            </div>
+        </div>
+    </div>
+
+
+    <input type="hidden" data-location-twolevel="True" />
+
+
+
+
+
+
+
+
+
+
+    <div class="body-home">
+        <div class="popup-banner">
+            <div class="only-banner">
+                <div class="icon-close-popup"></div>
+                <a data-cate="0" data-place="8002" href="https://www.thegioididong.com/#ngay-dep"
+                    onclick="jQuery.ajax({ url: '/bannertracking?bid=104509&r='+ (new Date).getTime(), async: true, cache: false });"><img
+                        style="cursor:pointer"
+                        src="https://cdnv2.tgdd.vn/mwg-static/tgdd/Banner/25/cf/25cf17937d377b08672addd43f08c8de.png"
+                        alt="PMH KH MỚI 10% 500K" width="640" height="720"></a>
+            </div>
+        </div>
+
+
+
+
+        <canvas id="canvas" class="canvaslunar"></canvas>
+        <img src="//cdnv2.tgdd.vn/webmwg/2024/ContentMwg/images/lunar_new_year/2026/TGDD/label-left.png" width="360"
+            height="400" class="label-left">
+        <img src="//cdnv2.tgdd.vn/webmwg/2024/ContentMwg/images/lunar_new_year/2026/TGDD/label-right.png" width="360"
+            height="400" class="label-right">
+
+
+        <div class="festival-left">
+            <div data-banner="108797">
+                <a aria-label="slide" data-cate="0" data-place="8333"
+                    href="https://www.thegioididong.com/khuyen-mai-soc-smartphone-cao-cap"
+                    onclick="jQuery.ajax({ url: '/bannertracking?bid=108797&r='+ (new Date).getTime(), async: true, cache: false });"><img
+                        loading="lazy" class="lazyload"
+                        data-src="//cdnv2.tgdd.vn/mwg-static/tgdd/Banner/57/ce/57ce7cd2a7a892afd7f0e1826f9549fd.png"
+                        alt="Site sticky banner trÃ¡i"></a>
+            </div>
+        </div>
+
+        <div class="festival-right">
+            <div data-banner="109041">
+                <a aria-label="slide" data-cate="0" data-place="8349"
+                    href="https://www.thegioididong.com/chuong-trinh-tra-cham-ict"
+                    onclick="jQuery.ajax({ url: '/bannertracking?bid=109041&r='+ (new Date).getTime(), async: true, cache: false });"><img
+                        loading="lazy" class="lazyload"
+                        data-src="//cdnv2.tgdd.vn/mwg-static/tgdd/Banner/d8/ab/d8ab342d5f6f12580593ebc2adb9b663.png"
+                        alt="Site sticky banner pháº£i"></a>
+            </div>
+        </div>
+
+
+        <!-- big banner -->
+        <div class="big-banner">
+            <div class="close-bigBanner lazyload"></div>
+            <a aria-label="slide" data-cate="0" data-place="7828"
+                href="https://www.thegioididong.com/dong-ho-gia-soc#voucherdongho"
+                onclick="jQuery.ajax({ url: '/bannertracking?bid=109425&r='+ (new Date).getTime(), async: true, cache: false });"><img
+                    width='1200' height='260'
+                    src="//cdnv2.tgdd.vn/mwg-static/tgdd/Banner/f2/e7/f2e7548a58710c27a7e9e78e878a695e.jpg"
+                    alt="ĐHTT BANNER BIG 02.2026"></a>
+        </div>
+
+        <!--End-->
+
+
+        <div class="main-container">
+            <!--thông báo/ đánh giá đơn hàng-->
+            <section class="ratingOrder-status">
+            </section>
+            <!--Sản phẩm đã xem -->
+            <section class="home-viewed-products viewed-historyv3"></section>
+
+
+            <div class="hot-promotion homeproducts-block ">
+                <h3>Khuy&#x1EBF;n m&#xE3;i online</h3>
+
+                <!-- product promotion here -->
+                <div th:replace="~{product/list_promotion :: promotionContent}"></div>
+
+                <!-- product no promotion here -->
+                <th:block th:insert="~{::content}" />
+
+                <ul class="products-tabs col9 ">
+                    <li class="active-tab fs-new-item" data-groupid="-1" data-id="flashsale" data-is-flashsale-tab=true>
+                        <a href="javascript:;" class="fs-new-item-title">
+                            <img data-src="https://cdnv2.tgdd.vn/mwg-static/common/Campaign/7f/ef/7fef8b061259beac62885a6d7e1ede9c.png"
+                                class="lazyload" alt="FlashSale" />
+                        </a>
+                    </li>
+                    <li class=" fs-new-item" data-groupid="10962" data-id="flashsaleCross">
+                        <a href="javascript:;" class="fs-new-item-title">
+                            <img data-src="https://cdnv2.tgdd.vn/mwg-static/common/Campaign/62/87/62879b9cbcf5e19cd9b7be6add6623b1.png"
+                                class="lazyload" alt="Flashsale" />
+                        </a>
+                    </li>
+                    <li class=" fs-new-item" data-groupid="9788" data-id="kmo">
+                        <a href="javascript:;" class="fs-new-item-title">
+                            <img data-src="https://cdnv2.tgdd.vn/mwg-static/common/Campaign/7a/e0/7ae0723d3d978fd4c8a2c77f3bf4bd3a.png"
+                                class="lazyload" alt="Online Only" />
+                        </a>
+                    </li>
+                    <li class=" fs-new-item" data-groupid="9776" data-id="kmo">
+                        <a href="javascript:;" class="fs-new-item-title">
+                            <span class="allimg">
+                                &#x110;i&#x1EC7;n Tho&#x1EA1;i
+                            </span>
+                        </a>
+                    </li>
+                    <li class=" fs-new-item" data-groupid="9845" data-id="kmo">
+                        <a href="javascript:;" class="fs-new-item-title">
+                            <span class="allimg">
+                                Apple
+                            </span>
+                        </a>
+                    </li>
+                    <li class=" fs-new-item" data-groupid="9777" data-id="kmo">
+                        <a href="javascript:;" class="fs-new-item-title">
+                            <span class="allimg">
+                                Laptop
+                            </span>
+                        </a>
+                    </li>
+                    <li class=" fs-new-item" data-groupid="9778" data-id="kmo">
+                        <a href="javascript:;" class="fs-new-item-title">
+                            <span class="allimg">
+                                Ph&#x1EE5; Ki&#x1EC7;n
+                            </span>
+                        </a>
+                    </li>
+                    <li class=" fs-new-item" data-groupid="9846" data-id="kmo">
+                        <a href="javascript:;" class="fs-new-item-title">
+                            <span class="allimg">
+                                &#x110;&#x1ED3;ng H&#x1ED3;
+                            </span>
+                        </a>
+                    </li>
+                    <li class=" fs-new-item" data-groupid="10528" data-id="PC">
+                        <a href="javascript:;" class="fs-new-item-title">
+                            <span class="allimg">
+                                PC, M&#xE1;y in
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+                <style>
+                    .hot-promotion.homeproducts-block .products-tabs li.active-tab {
+                        border-color: #FF0000 !important;
+                        background-color: #FFF4C8 !important;
+                    }
+                </style>
+
+                <div class="block-products relative has-flashsale">
+                    <div class="preloader">
+                        <div class="loaderweb"></div>
+                    </div>
+                    <div class="box-common__content" data-is-flashsale-tab="true" data-groupid="-1">
+
+
+
+
+                        <div class="flashsale-block theme-fs" id="flashsale">
+                            <div class="stage-two">
+                                <div class="load"></div>
+                            </div>
+                            <div class="timeline-title" data-programid="102">
+                                <div class="listing-timeline col4 full">
+                                    <a href="javascript:;" class="active endtime" data-countdown="2/6/2026 11:59:00 AM"
+                                        data-begin="2/6/2026 9:00:00 AM" data-ishappening="True"
+                                        data-productlist="334932,337713,332236,331493,331483,331494,323920,328640,360084,324096,333131,333700,323544,333148,329329,331495,335275,331231,341861,328648,313723,359236,199604,199274,341802,328452,320730,343061,339177,332938,338208,339684,361744,338173,199246,289338,336619,335955,328454,329959,332234,359086,328653,340481,339544,320852,209993,200916">
+                                        <span class="title-end">Chỉ còn: <br /></span>
+                                        <span class="countdown-timer calling">
+                                            <label id="hour">00</label>
+                                            <label id="minute">00</label>
+                                            <label id="second">00</label>
+                                        </span>
+                                    </a>
+
+                                    <!-- #region name -->
+
+                                    <!-- #endregion -->
+
+                                    <a href="javascript:;" class="new"
+                                        data-productlist="341797,332235,334404,331493,331483,331494,340486,328640,327554,325336,333131,304144,339179,337714,358224,331482,331495,358086,339688,328648,337129,358406,199140,199274,328454,335307,333574,358087,358093,355682,327409,334806,358320,339125,199514,199205,335234,336618,320730,354823,354822,335275,328653,340481,342863,341469,199273,200881">
+                                        <span>S&#x1EAF;p di&#x1EC5;n ra </span>
+                                        <span>12:00</span>
+                                    </a>
+                                    <a href="javascript:;" class="new"
+                                        data-productlist="341802,332236,328450,331493,331483,331494,341621,328640,360084,324096,333705,286989,329959,337713,335955,331482,331495,358086,339237,328648,313723,359236,199205,340908,333574,343067,328454,358087,358093,355682,327097,334799,358318,338173,199275,199140,319665,336623,320730,354823,354822,335275,328653,313978,339549,320852,200840,202717">
+                                        <span>S&#x1EAF;p di&#x1EC5;n ra </span>
+                                        <span>15:00</span>
+                                    </a>
+                                    <a href="javascript:;" class="new"
+                                        data-productlist="317623,329329,323544,331493,331483,331494,341622,328640,327554,325336,326925,287009,339179,333148,333481,331482,331495,358086,338320,328648,337129,342016,230979,340719,332934,343066,328452,358087,358093,355682,341620,338321,234490,339125,199471,199604,311063,343065,320730,354823,354822,335275,328653,340478,342863,341469,199500,311230">
+                                        <span>S&#x1EAF;p di&#x1EC5;n ra </span>
+                                        <span>18:00</span>
+                                    </a>
+
+
+                                </div>
+                                <style>
+                                    .block-products.relative.has-flashsale {
+                                        background-color: #D3000C !important;
+                                    }
+
+                                    .hot-promotion.homeproducts-block .theme-fs {
+                                        background-color: #D3000C !important;
+                                    }
+
+                                    .hot-promotion.homeproducts-block .listproduct {
+                                        background-color: #D3000C !important;
+                                    }
+
+
+                                    .hot-promotion.homeproducts-block .theme-fs .timeline-title .listing-timeline a {
+                                        background-color: #F2F4F7 !important;
+                                    }
+
+                                    .hot-promotion.homeproducts-block .theme-fs .timeline-title .listing-timeline a>span {
+                                        color: #344054 !important;
+                                    }
+
+                                    .hot-promotion.homeproducts-block .theme-fs .timeline-title .listing-timeline a.active {
+                                        background-color: #D3000C !important;
+                                    }
+
+                                    .hot-promotion.homeproducts-block .theme-fs .timeline-title .listing-timeline a.active>span {
+                                        color: #FFFFFF !important;
+                                    }
+
+                                    .hot-promotion.homeproducts-block .theme-fs .timeline-title .listing-timeline a .countdown-timer label {
+                                        color: #344054 !important;
+                                        background-color: #FFFFFF !important;
+                                    }
+
+                                    .hot-promotion.homeproducts-block .theme-fs .timeline-title .listing-timeline a.active .countdown-timer label {
+                                        color: #D3000C !important;
+                                    }
+
+                                    .hot-promotion.homeproducts-block .theme-fs .timeline-title .listing-timeline a .title-end {
+                                        color: #344054 !important;
+                                    }
+
+                                    .hot-promotion.homeproducts-block .theme-fs .timeline-title .listing-timeline a.active .title-end {
+                                        color: #FFFFFF !important;
+                                    }
+                                </style>
+                            </div>
+                            <div class="box-scroll">
+                                <div class="listproduct slider-flashsale has-slick" data-size="20" data-colomn="">
+                                    <div th:each="product : ${products}" th:if="${product.isPromotion}" class="item"
+                                        style="width: 200px; display: inline-block; vertical-align: top; margin-right: 10px; background: white; padding: 10px; border-radius: 8px;">
+                                        <a th:href="@{/products/detail/{id}(id=${product.id})}" class="main-contain"
+                                            style="text-decoration: none; color: inherit;">
+                                            <div class="item-img"
+                                                style="height: 150px; display: flex; align-items: center; justify-content: center;">
+                                                <img th:if="${product.imagePath != null}"
+                                                    th:src="@{${product.imagePath}}" th:alt="${product.name}"
+                                                    style="max-width: 100%; max-height: 100%;" />
+                                                <img th:unless="${product.imagePath != null}"
+                                                    src="https://placehold.co/150" alt="No Image"
+                                                    style="max-width: 100%; max-height: 100%;" />
+                                            </div>
+                                            <h3 th:text="${product.name}"
+                                                style="font-size: 14px; margin: 10px 0; height: 40px; overflow: hidden;">
+                                                Product Name</h3>
+                                            <div class="price">
+                                                <strong
+                                                    th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')} + '₫'"
+                                                    style="color: #d70018;">0₫</strong>
+                                            </div>
+                                        </a>
+                                    </div>
+
+
+                                    <a class="readmore-btn fl-btn"
+                                        href="https://www.thegioididong.com/flashsale"><span>Xem
+                                            thÃªm sáº£n pháº©m</span></a>
+
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="box-common__content cross-border hidden-carousel" data-is-flashsale-cross-tab="true"
+                            data-groupid="-2">
+
+
+
+
+                            <div class="flashsale-block theme-fs" id="flashsaleCross">
+                                <div class="stage-two">
+                                    <div class="load"></div>
+                                </div>
+                                <div class="timeline-title" data-programid="125">
+                                    <div class="listing-timeline col3 full">
+                                        <a href="javascript:;" class="active endtime"
+                                            data-countdown="2/6/2026 11:59:00 PM" data-begin="2/6/2026 12:00:00 AM"
+                                            data-ishappening="True"
+                                            data-productlist="360336,361088,360871,361281,360042,360707,360829,360812,360039,360751,360825,360818,360045,361257,360817,361227,360323,360736,360850,361243,360727,361087,360836,361345,360034,361090,361115,360792,360043,360879,361151,361189,360029,360882,361145,361246,360032,360874,361239,361143,360378,360890,361365,361378,360665,361097,361226,360835">
+                                            <span class="title-end">Chỉ còn: <br /></span>
+                                            <span class="countdown-timer calling">
+                                                <label id="hourCross">00</label>
+                                                <label id="minuteCross">00</label>
+                                                <label id="secondCross">00</label>
+                                            </span>
+                                        </a>
+
+                                        <!-- #endregion -->
+                                        <a href="javascript:;" class="new"
+                                            data-productlist="360026,361089,360829,360812,360042,360707,360825,361281,360035,360751,360817,361227,360045,361259,360871,360818,360044,360736,360836,361345,360727,361087,360850,361243,360034,361091,361151,361189,360300,360879,361115,360792,360354,360881,361239,361143,360032,360873,361145,361246,360378,360890,361226,360835,360666,361099,361365,361378">
+                                            <span>S&#x1EAF;p di&#x1EC5;n ra </span>
+                                            <span>00:00</span>
+                                        </a>
+                                        <a href="javascript:;" class="new"
+                                            data-productlist="360336,361088,360871,361281,360042,360707,360829,360812,360039,360751,360825,360818,360045,361257,360817,361227,360323,360736,360850,361243,360727,361087,360836,361345,360034,361090,361115,360792,360043,360879,361151,361189,360029,360882,361145,361246,360032,360874,361239,361143,360378,360890,361365,361378,360665,361097,361226,360835">
+                                            <span>Ng&#xE0;y mai </span>
+                                            <span>00:00</span>
+                                        </a>
+
+
+                                    </div>
+                                    <style>
+                                        .block-products.relative.has-flashsale {
+                                            background-color: #D3000C !important;
+                                        }
+
+                                        .hot-promotion.homeproducts-block .theme-fs {
+                                            background-color: #D3000C !important;
+                                        }
+
+                                        .hot-promotion.homeproducts-block .listproduct {
+                                            background-color: #D3000C !important;
+                                        }
+
+
+                                        .hot-promotion.homeproducts-block .theme-fs .timeline-title .listing-timeline a {
+                                            background-color: #F2F4F7 !important;
+                                        }
+
+                                        .hot-promotion.homeproducts-block .theme-fs .timeline-title .listing-timeline a>span {
+                                            color: #344054 !important;
+                                        }
+
+                                        .hot-promotion.homeproducts-block .theme-fs .timeline-title .listing-timeline a.active {
+                                            background-color: #D3000C !important;
+                                        }
+
+                                        .hot-promotion.homeproducts-block .theme-fs .timeline-title .listing-timeline a.active>span {
+                                            color: #FFFFFF !important;
+                                        }
+
+                                        .hot-promotion.homeproducts-block .theme-fs .timeline-title .listing-timeline a .countdown-timer label {
+                                            color: #344054 !important;
+                                            background-color: #FFFFFF !important;
+                                        }
+
+                                        .hot-promotion.homeproducts-block .theme-fs .timeline-title .listing-timeline a.active .countdown-timer label {
+                                            color: #D3000C !important;
+                                        }
+
+                                        .hot-promotion.homeproducts-block .theme-fs .timeline-title .listing-timeline a .title-end {
+                                            color: #344054 !important;
+                                        }
+
+                                        .hot-promotion.homeproducts-block .theme-fs .timeline-title .listing-timeline a.active .title-end {
+                                            color: #FFFFFF !important;
+                                        }
+                                    </style>
+                                </div>
+                                <div class="box-scroll">
+                                    <div class="listproduct slider-flashsale has-slick" data-size="20" data-colomn="">
+                                        <div th:each="product : ${products}" th:if="${product.isPromotion}" class="item"
+                                            style="width: 200px; display: inline-block; vertical-align: top; margin-right: 10px; background: white; padding: 10px; border-radius: 8px;">
+                                            <a th:href="@{/products/detail/{id}(id=${product.id})}" class="main-contain"
+                                                style="text-decoration: none; color: inherit;">
+                                                <div class="item-img"
+                                                    style="height: 150px; display: flex; align-items: center; justify-content: center;">
+                                                    <img th:if="${product.imagePath != null}"
+                                                        th:src="@{${product.imagePath}}" th:alt="${product.name}"
+                                                        style="max-width: 100%; max-height: 100%;" />
+                                                    <img th:unless="${product.imagePath != null}"
+                                                        src="https://placehold.co/150" alt="No Image"
+                                                        style="max-width: 100%; max-height: 100%;" />
+                                                </div>
+                                                <h3 th:text="${product.name}"
+                                                    style="font-size: 14px; margin: 10px 0; height: 40px; overflow: hidden;">
+                                                    Product Name</h3>
+                                                <div class="price">
+                                                    <strong
+                                                        th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')} + '₫'"
+                                                        style="color: #d70018;">0₫</strong>
+                                                </div>
+                                            </a>
+                                        </div>
+
+                                    </div>
+
+                                    <a class="readmore-btn fl-btn"
+                                        href="https://www.thegioididong.com/khuyen-mai-campaign"><span>Xem thÃªm sáº£n
+                                            pháº©m</span></a>
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <!--Slide banner promote -->
+                <section class="home-slide-banner">
+                    <div class="slider-bannerv3 owl-carousel">
+                        <a aria-label="slide" data-cate="0" data-place="7866"
+                            href="https://www.thegioididong.com/dtdd/oppo-reno15-5g-8gb-256gb"
+                            onclick="jQuery.ajax({ url: '/bannertracking?bid=108843&r='+ (new Date).getTime(), async: true, cache: false });"><img
+                                width='600' height='180' loading="lazy" class="lazyload"
+                                data-src="//cdnv2.tgdd.vn/mwg-static/tgdd/Banner/12/c6/12c60338494c1708fe45e8f602517800.jpg"
+                                alt="OPPO RENO15 SERIES"></a><a aria-label="slide" data-cate="0" data-place="7866"
+                            href="https://www.thegioididong.com/dtdd/iphone-17-pro-max"
+                            onclick="jQuery.ajax({ url: '/bannertracking?bid=109538&r='+ (new Date).getTime(), async: true, cache: false });"><img
+                                width='600' height='180' loading="lazy" class="lazyload"
+                                data-src="//cdnv2.tgdd.vn/mwg-static/tgdd/Banner/b4/a2/b4a2e300d8e9a48aabafb85e7170b5de.jpg"
+                                alt="iPhone 17"></a><a aria-label="slide" data-cate="0" data-place="7866"
+                            href="https://www.thegioididong.com/laptop"
+                            onclick="jQuery.ajax({ url: '/bannertracking?bid=108149&r='+ (new Date).getTime(), async: true, cache: false });"><img
+                                width='600' height='180' loading="lazy" class="lazyload owl-lazy"
+                                data-src="//cdnv2.tgdd.vn/mwg-static/tgdd/Banner/f8/e7/f8e714e26c9de96027664bdf3985f6af.png"
+                                alt="Laptop AI"></a><a aria-label="slide" data-cate="0" data-place="7866"
+                            href="https://www.thegioididong.com/dtdd/iphone-15-plus"
+                            onclick="jQuery.ajax({ url: '/bannertracking?bid=109539&r='+ (new Date).getTime(), async: true, cache: false });"><img
+                                width='600' height='180' loading="lazy" class="lazyload owl-lazy"
+                                data-src="//cdnv2.tgdd.vn/mwg-static/tgdd/Banner/e9/6e/e96e5c5d5c32d48bd7e624b767d2c86c.png"
+                                alt="iPhone 17"></a><a aria-label="slide" data-cate="0" data-place="7866"
+                            href="https://www.thegioididong.com/dong-ho-gia-soc"
+                            onclick="jQuery.ajax({ url: '/bannertracking?bid=109423&r='+ (new Date).getTime(), async: true, cache: false });"><img
+                                width='600' height='180' loading="lazy" class="lazyload owl-lazy"
+                                data-src="//cdnv2.tgdd.vn/mwg-static/tgdd/Banner/42/11/4211f596012170b4a31bdf18d8421ff5.png"
+                                alt="Banner slide ĐHTT"></a>
+                    </div>
+                    <div class="close-slide"></div>
+
+                </section>
+
+
+
+
+                <section class="web-only">
+                    <h2 class="web-only__title">Mua Online - H&#xE0;ng chu&#x1EA9;n, gi&#xE1; m&#xEA;</h2>
+                    <div class="web-only__list owl-carousel">
+                        <div class="web-only__item">
+                            <a href="https://www.thegioididong.com/khuyen-mai-campaign" class="web-only__image">
+                                <img class="web-only__product-image"
+                                    src="https://cdnv2.tgdd.vn/mwg-static/common/Campaign/3e/61/3e618f94000d996fce4d34bb237ebb03.gif"
+                                    alt="Sáº£n pháº©m Elmich">
+                            </a>
+                            <div class="web-only__description">
+                                <span>Ph&#x1EE5; ki&#x1EC7;n x&#x1ECB;n sale T&#x1EBF;t</span>
+                            </div>
+                        </div>
+                        <div class="web-only__item">
+                            <a href="https://www.thegioididong.com/khuyen-mai-earfun" class="web-only__image">
+                                <img class="web-only__product-image"
+                                    src="https://cdnv2.tgdd.vn/mwg-static/common/Campaign/68/40/6840165e9f25814b0038e9e3583287ac.png"
+                                    alt="Sáº£n pháº©m Elmich">
+                            </a>
+                            <div class="web-only__description">
+                                <span>B&#x1EAD;t nh&#x1EA1;c c&#x1EF1;c &#x111;&#xE3; &#x1AF;u &#x111;&#xE3;i
+                                    40%&#x2B;</span>
+                            </div>
+                        </div>
+                        <div class="web-only__item">
+                            <a href="https://www.thegioididong.com/khuyen-mai-dekey" class="web-only__image">
+                                <img class="web-only__product-image"
+                                    src="https://cdnv2.tgdd.vn/mwg-static/common/Campaign/ca/65/ca65209607da17dcbb93c045d864a87d.png"
+                                    alt="Sáº£n pháº©m Elmich">
+                            </a>
+                            <div class="web-only__description">
+                                <span>Ch&#x1EA1;m l&#xE0; kh&#xE1;c Kh&#xE1;m ph&#xE1; Dekey</span>
+                            </div>
+                        </div>
+                        <div class="web-only__item">
+                            <a href="https://www.thegioididong.com/khuyen-mai-tucano-idmix" class="web-only__image">
+                                <img class="web-only__product-image"
+                                    src="https://cdnv2.tgdd.vn/mwg-static/common/Campaign/d7/ed/d7edb9fdd12a7914dc4645f43483599f.png"
+                                    alt="Sáº£n pháº©m Elmich">
+                            </a>
+                            <div class="web-only__description">
+                                <span>Ph&#x1EE5; ki&#x1EC7;n chu&#x1EA9;n gu Mua ngay!</span>
+                            </div>
+                        </div>
+                        <div class="web-only__item">
+                            <a href="https://www.thegioididong.com/khuyen-mai-aukey" class="web-only__image">
+                                <img class="web-only__product-image"
+                                    src="https://cdnv2.tgdd.vn/mwg-static/common/Campaign/c1/90/c190499f303f5c2ca9c35a223e5c4713.png"
+                                    alt="Sáº£n pháº©m Elmich">
+                            </a>
+                            <div class="web-only__description">
+                                <span>Chu&#x1EA9;n c&#xF4;ng ngh&#x1EC7; Gi&#x1EA3;m gi&#xE1; t&#x1EDB;i
+                                    50%&#x2B;</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+
+
+
+
+                <div id="daily-recommended" class="homeproducts-block hide">
+                    <ul>
+                        <li data-id="recommend"></li>
+                    </ul>
+                    <div class="block-products relative">
+                        <div class="preloader">
+                            <div class="loaderweb"></div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+
+                <div class="monopoly-product-block">
+                    <h3>L&#x1EC5; H&#x1ED9;i Tr&#x1EA3; Ch&#x1EAD;m</h3>
+                    <a data-cate="0" data-place="8072" href="https://www.thegioididong.com/chuong-trinh-tra-cham-ict"
+                        onclick="jQuery.ajax({ url: '/bannertracking?bid=106338&r='+ (new Date).getTime(), async: true, cache: false });"><img
+                            style="cursor:pointer"
+                            src="https://cdnv2.tgdd.vn/mwg-static/tgdd/Banner/d1/02/d10256aa180524e900b52d52234a4ae4.png"
+                            alt="Lễ Hội Trả Chậm" width="760" height="1000"></a>
+                    <div class="listproduct monopoly-product-slider owl-carousel">
+
+                    </div>
+                </div>
+
+
+                <!--Tuần lễ thương hiệu-->
+                <section class="banner-brand-week">
+                    <div class="box-banner-title">S&#x1EAF;m T&#x1EBF;t S&#x1EDB;m - Gi&#xE1; R&#x1EBB; H&#x1A1;n</div>
+                    <div class="box-banner-offers  ">
+                        <div data-banner="108547" class="banner-offers-item">
+                            <a aria-label="slide" data-cate="0" data-place="7892"
+                                href="https://www.thegioididong.com/khuyen-mai-soc-smartphone-cao-cap"
+                                onclick="jQuery.ajax({ url: '/bannertracking?bid=108547&r='+ (new Date).getTime(), async: true, cache: false });"><img
+                                    loading="lazy" class="lazyload"
+                                    data-src="//cdnv2.tgdd.vn/mwg-static/tgdd/Banner/97/3d/973d2b268fbfc231898a9f3df1347ad2.png"
+                                    alt="Sắm Tết Sớm - Giá Rẻ Hơn"></a>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- Banner ưu đãi từ hãng-->
+                <section class="banner-offers">
+                    <div class="box-banner-title">Gian h&#xE0;ng &#x1B0;u &#x111;&#xE3;i</div>
+                    <div class="box-banner-offers  banner-listing">
+                        <div data-banner="109396" class="banner-offers-item">
+                            <a aria-label="slide" data-cate="0" data-place="7808"
+                                href="https://www.thegioididong.com/khuyen-mai-laptop-gaming"
+                                onclick="jQuery.ajax({ url: '/bannertracking?bid=109396&r='+ (new Date).getTime(), async: true, cache: false });"><img
+                                    loading="lazy" class="lazyload"
+                                    data-src="//cdnv2.tgdd.vn/mwg-static/tgdd/Banner/b6/52/b652d0f1c7eda331cacb6c233561f898.png"
+                                    alt="Gian hàng ưu đãi"></a>
+                        </div>
+                        <div data-banner="108700" class="banner-offers-item">
+                            <a aria-label="slide" data-cate="0" data-place="7808"
+                                href="https://www.thegioididong.com/dtdd/xiaomi-redmi-note-15-8gb-128gb"
+                                onclick="jQuery.ajax({ url: '/bannertracking?bid=108700&r='+ (new Date).getTime(), async: true, cache: false });"><img
+                                    loading="lazy" class="lazyload"
+                                    data-src="//cdnv2.tgdd.vn/mwg-static/tgdd/Banner/1d/79/1d79de2aee6ebab97830d75286f27dab.png"
+                                    alt="Gian hàng ưu đãi"></a>
+                        </div>
+                        <div data-banner="108718" class="banner-offers-item">
+                            <a aria-label="slide" data-cate="0" data-place="7808"
+                                href="https://www.thegioididong.com/dtdd/oppo-reno15-5g-8gb-256gb"
+                                onclick="jQuery.ajax({ url: '/bannertracking?bid=108718&r='+ (new Date).getTime(), async: true, cache: false });"><img
+                                    loading="lazy" class="lazyload"
+                                    data-src="//cdnv2.tgdd.vn/mwg-static/tgdd/Banner/ca/93/ca9314f7d7c9810fd71d805d3fc64363.jpg"
+                                    alt="Gian hàng ưu đãi"></a>
+                        </div>
+                        <div data-banner="109270" class="banner-offers-item">
+                            <a aria-label="slide" data-cate="0" data-place="7808"
+                                href="https://www.thegioididong.com/dtdd/samsung-galaxy-s25-fe-5g-8gb-256gb"
+                                onclick="jQuery.ajax({ url: '/bannertracking?bid=109270&r='+ (new Date).getTime(), async: true, cache: false });"><img
+                                    loading="lazy" class="lazyload"
+                                    data-src="//cdnv2.tgdd.vn/mwg-static/tgdd/Banner/bf/43/bf43b0f1ed7bdfdc64d7821cd7adf726.png"
+                                    alt="Gian Hàng Ưu Đãi"></a>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!--BÃ i tin-->
+                <section class="home-news">
+                    <h2 class="title-news">
+                        Mạng xã hội thegioididong.com
+                    </h2>
+                    <div class="box-listing-news">
+                        <div id="preloader">
+                            <div id="loader"></div>
+                        </div>
+                        <div class="navigation-left"></div>
+                        <div class="listing-news owl-carousel owl-theme">
+                            <div class="item-news">
+                                <a
+                                    href="/tin-tuc/ra-mat-the-vpbank-mwg-vu-khi-hoan-tien-moi-cho-nguoi-dung-hien-dai-1588901">
+                                    <img class="lazyload" loading="lazy"
+                                        data-src="https://cdnv2.tgdd.vn/mwg-static/common/News/Thumb/1588901/imagesscr%204639047646679049458.jpg"
+                                        alt="tin-tuc/ra-mat-the-vpbank-mwg-vu-khi-hoan-tien-moi-cho-nguoi-dung-hien-dai" />
+                                    <p>Ra m&#x1EAF;t th&#x1EBB; VPBank MWG - V&#x169; khi ho&#xE0;n ti&#x1EC1;n
+                                        m&#x1EDB;i
+                                        cho ng&#x1B0;&#x1EDD;i d&#xF9;ng hi&#x1EC7;n &#x111;&#x1EA1;i</p>
+                                </a>
+                            </div>
+                            <div class="item-news">
+                                <a href="/hoi-dap/con-may-ngay-nua-den-tet-1586809">
+                                    <img class="lazyload" loading="lazy"
+                                        data-src="https://cdnv2.tgdd.vn/mwg-static/common/Common/con-may-ngay-nua-den-tet.jpg"
+                                        alt="hoi-dap/con-may-ngay-nua-den-tet" />
+                                    <p>C&#xF2;n bao nhi&#xEA;u ng&#xE0;y n&#x1EEF;a &#x111;&#x1EBF;n T&#x1EBF;t 2026?
+                                        &#x110;&#x1EBF;m ng&#x1B0;&#x1EE3;c T&#x1EBF;t 2026</p>
+                                </a>
+                            </div>
+                            <div class="item-news">
+                                <a
+                                    href="/tin-tuc/oppo-find-x9s-pro-dat-chung-nhan-can-thiet-thiet-ke-nho-gon-camera-kep-200mp-1589442">
+                                    <img class="lazyload" loading="lazy"
+                                        data-src="https://cdnv2.tgdd.vn/mwg-static/tgdd/News/Thumb/1589442/OXVN97639058776743172397.jpg"
+                                        alt="tin-tuc/oppo-find-x9s-pro-dat-chung-nhan-can-thiet-thiet-ke-nho-gon-camera-kep-200mp" />
+                                    <p>OPPO Find X9s Pro &#x111;&#x1EA1;t ch&#x1EE9;ng nh&#x1EAD;n c&#x1EA7;n
+                                        thi&#x1EBF;t:
+                                        Thi&#x1EBF;t k&#x1EBF; nh&#x1ECF; g&#x1ECD;n, camera k&#xE9;p 200MP</p>
+                                </a>
+                            </div>
+                            <div class="item-news">
+                                <a href="/hoi-dap/cach-khac-phuc-loi-instagram-khong-hoat-dong-tren-dien-1334161">
+                                    <img class="lazyload" loading="lazy"
+                                        data-src="https://cdnv2.tgdd.vn/mwg-static/common/Common/instagram-bi-sap-thumb.jpg"
+                                        alt="hoi-dap/cach-khac-phuc-loi-instagram-khong-hoat-dong-tren-dien" />
+                                    <p>Instagram b&#x1ECB; s&#x1EAD;p, l&#x1ED7;i h&#xF4;m nay? C&#xE1;ch kh&#x1EAF;c
+                                        ph&#x1EE5;c l&#x1ED7;i kh&#xF4;ng v&#xE0;o &#x111;&#x1B0;&#x1EE3;c</p>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="navigation-right"></div>
+                    </div>
+                    <div class="show-more-news"><a href="/tin-tuc"><strong>Xem thÃªm</strong></a> </div>
+
+                </section>
+            </div>
+            <!-- Tìm kiếm nhiều -->
+            <section class="search-trend">
+                <div class="bottom-search">
+                    <p class="bottom-search__title">M&#x1ECD;i ng&#x1B0;&#x1EDD;i c&#x169;ng t&#xEC;m ki&#x1EBF;m</p>
+                    <div class="bottom-search__container">
+                        <ul>
+                            <li style="list-style-type: none;">
+                                <ul>
+                                    <li><a href="https://www.thegioididong.com/laptop">laptop</a></li>
+                                    <li><a href="https://www.thegioididong.com/tai-nghe">tai nghe</a></li>
+                                    <li><a href="https://www.thegioididong.com/dong-ho-deo-tay">đồng hồ</a></li>
+                                    <li><a href="https://www.thegioididong.com/may-tinh-de-ban">pc</a></li>
+                                    <li><a href="https://www.thegioididong.com/laptop-apple-macbook">macbook</a></li>
+                                    <li><a href="https://www.thegioididong.com/laptop-dell">dell</a></li>
+                                    <li><a href="https://www.thegioididong.com/laptop-asus">asus</a></li>
+                                    <li><a href="https://www.thegioididong.com/dtdd-xiaomi">xiaomi</a></li>
+                                    <li><a href="https://www.thegioididong.com/may-tinh-bang-lenovo">mÃ¡y tÃ­nh báº£ng
+                                            lenovo</a></li>
+                                    <li><a href="https://www.thegioididong.com/dong-ho-deo-tay-orient-star">orient
+                                            star</a>
+                                    </li>
+                                    <li><a href="https://www.thegioididong.com/loa-laptop-marshall">loa marshall</a>
+                                    </li>
+                                    <li><a href="https://www.thegioididong.com/loa-laptop-jbl">loa jbl</a></li>
+                                    <li><a href="https://www.thegioididong.com/dong-ho-deo-tay-movado">đồng hồ
+                                            movado</a>
+                                    </li>
+                                    <li><a href="https://www.thegioididong.com/laptop?g=laptop-gaming">laptop gaming</a>
+                                    </li>
+                                    <li><a href="https://www.thegioididong.com/chuot-may-tinh-chuot-gaming">chuột
+                                            gaming</a>
+                                    </li>
+                                    <li><a href="https://www.thegioididong.com/dtdd-choi-game">gaming phone</a></li>
+                                    <li><a href="https://www.thegioididong.com/dong-ho-deo-tay-cap-doi">đồng hồ đôi</a>
+                                    </li>
+                                    <li><a href="https://www.thegioididong.com/laptop?g=do-hoa-ky-thuat">laptop đồ
+                                            họa</a>
+                                    </li>
+                                    <li><a href="https://www.thegioididong.com/dtdd-apple-iphone-14-series">iphone
+                                            14</a>
+                                    </li>
+                                    <li><a href="https://www.thegioididong.com/dtdd-apple-iphone-15-series">iphone
+                                            15</a>
+                                    </li>
+                                    <li><a href="https://www.thegioididong.com/dtdd-apple-iphone-16-series">iphone
+                                            16</a>
+                                    </li>
+                                    <li><a href="https://www.thegioididong.com/dtdd-apple-iphone-17-series">iphone
+                                            17</a>
+                                    </li>
+                                    <li><a href="https://www.thegioididong.com/laptop-lenovo-gaming-legion">lenovo
+                                            legion</a></li>
+                                    <li><a href="https://www.thegioididong.com/laptop-lenovo-thinkpad">lenovo
+                                            thinkpad</a>
+                                    </li>
+                                    <li><a href="https://www.thegioididong.com/laptop-apple-macbook-pro-m5-series">macbook
+                                            pro m5</a></li>
+                                    <li><a href="https://www.thegioididong.com/may-tinh-bang-apple-ipad-pro-m5">ipad pro
+                                            m5</a></li>
+                                    <li><a href="https://www.thegioididong.com/laptop-apple-macbook-pro-m4-series">macbook
+                                            pro m4</a></li>
+                                    <li><a href="https://www.thegioididong.com/laptop-asus-tuf-gaming">asus tuf
+                                            gaming</a>
+                                    </li>
+                                    <li><a href="https://www.thegioididong.com/dtdd/iphone-17-pro">iphone 17 pro</a>
+                                    </li>
+                                    <li><a href="https://www.thegioididong.com/dtdd/iphone-17">iphone 17 256gb</a></li>
+                                    <li><a href="https://www.thegioididong.com/dtdd/iphone-17-pro-max">iphone 17 pro
+                                            max</a>
+                                    </li>
+                                    <li><a
+                                            href="https://www.thegioididong.com/chuot-may-tinh/chuot-khong-day-gaming-logitech-g304">g304</a>
+                                    </li>
+                                    <li><a href="https://www.thegioididong.com/loa-laptop/bluetooth-jbl-charge-5">jbl
+                                            charge
+                                            5</a></li>
+                                    <li><a
+                                            href="https://www.thegioididong.com/laptop/dell-g15-5530-i7-i7hx161w11gr4060">dell
+                                            g15 5530</a></li>
+                                    <li><a
+                                            href="https://www.thegioididong.com/laptop/hp-spectre-x360-14-eu0050tu-ultra-7-a19blpa">hp
+                                            spectre x360</a></li>
+                                    <li><a href="https://www.thegioididong.com/laptop/msi-katana-15-b13vfk-i7-676vn">msi
+                                            katana 15</a></li>
+                                    <li><a href="https://www.thegioididong.com/dong-ho-thong-minh/garmin-fenix-8">garmin
+                                            fenix 8</a></li>
+                                    <li><a
+                                            href="https://www.thegioididong.com/dong-ho-thong-minh/garmin-forerunner-55-day-silicone-den">garmin
+                                            forerunner 55</a></li>
+                                    <li><a href="https://www.dienmayxanh.com/may-chay-bo">Máy chạy bộ</a></li>
+                                    <li><a href="https://www.dienmayxanh.com/may-loc-nuoc">máy lọc nước</a></li>
+                                    <li><a href="https://www.thegioididong.com/dtdd/iphone-16-plus">iPhone 16 Plus</a>
+                                    </li>
+                                    <li><a href="https://www.thegioididong.com/dtdd/iphone-16-pro-max">iPhone 16 Pro
+                                            Max</a>
+                                    </li>
+                                    <li><a href="https://www.thegioididong.com/dtdd/iphone-16e">iPhone 16e</a></li>
+                                    <li><a href="https://www.dienmayxanh.com/tu-lanh" target="_blank" rel="noopener">tá»§
+                                            láº¡nh</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+
+
+
+
+
+        <div class="preloader preall">
+            <div class="loaderweb"></div>
+        </div>
+        <p id="gb-top-page" class="hide">↑</p>
+
+
+
+
+
+
+        <style>
+            .auto-theme .header {
+                position: relative;
+            }
+
+            .auto-theme .header>img {
+                position: absolute;
+                height: 77px;
+                width: auto;
+                margin: 0;
+                top: 0;
+                width: calc((100% - 1200px)/2);
+                overflow: hidden;
+                object-fit: cover;
+                max-width: 245px;
+            }
+
+            .auto-theme .header>img.header-left {
+                left: 0;
+                right: unset;
+                object-position: 100% 0;
+            }
+
+            .auto-theme .header>img.header-right {
+                right: 0;
+                left: unset;
+                object-position: 0 0;
+            }
+
+            .auto-theme .iconnewglobal-logo {
+                background-image: url('');
+                height: 52px;
+                width: 229px;
+                background-repeat: no-repeat;
+                background-size: 229px 52px;
+                background-position: unset;
+            }
+
+            .auto-theme .iconnewglobal-logoheaddmx {
+                background-image: url('');
+                height: 52px;
+                width: 229px;
+                background-repeat: no-repeat;
+                background-size: 229px 52px;
+                background-position: unset;
+            }
+        </style>
+
+
+
+
+        <script src="/js/theme.js"></script>
+
+
+
+
+        <div id="showPromoteBHX"></div>
+
+        <div id="dldingtext">Bạn vui lòng chờ trong giây lát...</div>
+
+        <footer class="footer v2024">
+            <section class="clearfix footer__top">
+                <div class="footer__col">
+                    <div class="f-listtel">
+                        <p class="f-listtel__title">
+                            <strong>Tổng đài hỗ trợ</strong>
+                        </p>
+                        <p class="f-listtel__content">
+                            <span>Gọi mua:</span> <a href="tel:1900232460">1900 232 460</a>
+                            (8:00 - 21:30)
+                        </p>
+                        <p class="f-listtel__content">
+                            <span>Khiáº¿u náº¡i:</span> <a href="tel:18001062">1800.1062</a>
+                            (8:00 - 21:30)
+                        </p>
+                        <p class="f-listtel__content">
+                            <span>Báº£o hÃ nh:</span> <a href="tel:1900232464">1900 232 464</a>
+                            (8:00 - 21:00)
+                        </p>
+                    </div>
+                </div>
+                <div class="footer__col">
+                    <div class="f-listtel">
+                        <p class="f-listtel__title">
+                            <strong>Về công ty</strong>
+                        </p>
+                    </div>
+                    <ul class="f-listmenu">
+                        <li><a rel="nofollow" href="https://mwg.vn">Giới thiệu công ty (MWG.vn)</a></li>
+                        <li><a rel="nofollow" href="https://vieclam.thegioididong.com">Tuyển dụng</a></li>
+                        <li><a rel="nofollow" href="/lien-he">Gá»­i gÃ³p Ã½, khiáº¿u náº¡i</a></li>
+                        <li><a rel="nofollow" href="/he-thong-sieu-thi-the-gioi-di-dong">Tìm siêu thị (2.956 shop)</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="footer__col">
+                    <div class="f-listtel">
+                        <p class="f-listtel__title">
+                            <strong>ThÃ´ng tin khÃ¡c</strong>
+                        </p>
+                    </div>
+                    <ul class="f-listmenu">
+                        <li><a rel="nofollow"
+                                href="/tin-tuc/tat-tan-tat-ve-chuong-trinh-uu-dai-app-qua-tang-vip-link-tai-va-cach-su-dung-1481677#gioithieu">TÃ­ch
+                                điểm Quà tặng VIP</a></li>
+                        <li><a rel="nofollow" href="/lich-su-mua-hang">Lịch sử mua hàng</a></li>
+                        <li><a rel="nofollow"
+                                href="https://www.dienmayxanh.com/ctv-ban-hang?itm_source=tgdd&itm_medium=footer&itm_campaign=ctv-ban-hang"
+                                target="_blank">Đăng ký bán hàng CTV chiết khấu cao</a></li>
+                        <li><a rel="nofollow" href="/tra-gop">Tìm hiểu về mua tr&#x1EA3; ch&#x1EAD;m</a></li>
+                        <li><a rel="nofollow" href="/bao-hanh">ChÃ­nh sÃ¡ch báº£o hÃ nh</a></li>
+                        <li><a href="javascript:;" class="arrow showtaga">Xem thÃªm</a></li>
+                        <li class="hidden fmn"><a rel="nofollow" href="/chinh-sach-bao-hanh-san-pham">Chính sách đổi
+                                tráº£</a>
+                        </li>
+                        <li class="hidden fmn"><a rel="nofollow" href="/giao-hang">Giao hÃ ng & Thanh toÃ¡n</a></li>
+                        <li class="hidden fmn"><a rel="nofollow" href="/huong-dan-mua-hang">Hướng dẫn mua online</a>
+                        </li>
+                        <li class="hidden fmn"><a rel="nofollow" href="/b2b">Bán hàng doanh nghiệp</a></li>
+                        <li class="hidden fmn"><a rel="nofollow" href="/phieu-mua-hang">Phiáº¿u mua hÃ ng</a></li>
+                        <li class="hidden fmn"><a rel="nofollow" href="https://hddt.thegioididong.com">In hóa đơn điện
+                                tá»­</a></li>
+                        <li class="hidden fmn"><a rel="nofollow" href="/tos">Quy chế hoạt động</a></li>
+                        <li class="hidden fmn"><a rel="nofollow" href="/chinh-sach-xu-ly-du-lieu-ca-nhan">ChÃ­nh sÃ¡ch xá»­
+                                lÃ½
+                                dữ liệu cá nhân</a></li>
+                        <li class="hidden fmn"><a rel="nofollow" href="/noi-quy-cua-hang">Nội quy cửa hàng</a></li>
+                        <li class="hidden fmn"><a rel="nofollow" href="/chat-luong-phuc-vu">Cháº¥t lÆ°á»£ng phá»¥c vá»¥</a></li>
+                        <li class="hidden fmn"><a rel="nofollow"
+                                href="/tin-tuc/can-trong-voi-nhung-sieu-thi-thegioididong-khong-chinh-chu--683321">Cáº£nh
+                                bÃ¡o
+                                giáº£ máº¡o</a></li>
+                        <li class="hidden fmn"><a rel="nofollow" href="/chinh-sach-khui-hop-apple">Chính sách khui hộp
+                                sáº£n
+                                pháº©m Apple</a></li>
+                        <li class="hidden fmn"><a rel="nofollow"
+                                href="https://docs.google.com/forms/d/e/1FAIpQLSeFq-zgAusY-WWdqsVWp6Cys7ZFRx0KVYgAKFQ37KAvwXtOig/viewform"
+                                target="_blank">Há»£p tÃ¡c bÃ¡n hÃ ng</a></li>
+                        <li class="hidden fmn"><a href="/hoi-dap">Mạng xã hội thegioididong.com</a></li>
+                        <li class="hidden fmn"><a rel="nofollow" class="arrow hidetaga" href="javascript:;">Thu gọn</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="footer__col">
+                    <div class="f-website">
+                        <div class="footer__logo">
+                            <p class="footer__logo-hd">Website cùng tập đoàn</p>
+                            <ul class="footer__logo-list">
+                                <li>
+                                    <a href="https://www.topzone.vn/" target="_blank"
+                                        title="Chuỗi cửa hàng cao cấp Apple" aria-label="logo topzone">
+                                        <i class="iconlogo-topzone"></i>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://www.dienmayxanh.com/" target="_blank"
+                                        aria-label="logo dienmayxanh">
+                                        <i class="iconlogo-dienmayxanh"></i>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://www.bachhoaxanh.com/" target="_blank"
+                                        aria-label="logo bachhoaxanh">
+                                        <i class="iconlogo-bachhoaxanh"></i>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://www.nhathuocankhang.com/" target="_blank"
+                                        title="Chuỗi nhà thuốc chuẩn GPP" aria-label="logo ankhang">
+                                        <i class="iconlogo-ankhang"></i>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://www.avakids.com/" target="_blank" title="Chuỗi cửa hàng mẹ và bé"
+                                        aria-label="logo avakids">
+                                        <i class="iconlogo-kids"></i>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://vieclam.thegioididong.com/" target="_blank"
+                                        title="Trang tuyển dụng của tập đoàn Thế Giới Di Động"
+                                        aria-label="logo vieclam">
+                                        <i class="iconlogo-vieclam"></i>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://www.erablue.id/" target="_blank" title="Toko Erablue Elektronik"
+                                        aria-label="logo erablue">
+                                        <i class="iconlogo-erablue"></i>
+                                    </a>
+                                </li>
+
+                                <li class="logo-thodmx">
+                                    <a href="https://www.thodienmayxanh.com" target="_blank"
+                                        title="Dịch vụ vệ sinh, bảo dưỡng, lắp đặt máy lạnh, máy lọc nước, tủ đứng"
+                                        aria-label="logo thodienmayxanh">
+                                        <img src="//cdnv2.tgdd.vn/webmwg/2024/ContentMwg/images/logo_thodmx-dtv2.png"
+                                            class="lazyload" width="80" height="24">
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="f-social">
+                        <a href="https://www.facebook.com/thegioididongcom" class="link-fb" rel="nofollow">
+                            <i class="icon-facebook"></i>
+                            3886.8k Fan
+                        </a>
+                        <a href="https://www.youtube.com/user/TGDDVideoReviews" class="link-ytb" rel="nofollow">
+                            <i class="icon-youtube"></i>
+                            875k Đăng ký
+                        </a>
+
+                        <a rel="nofollow" href="https://zalo.me/936590283559458736" target="_blank" class="imgzalo">
+                            <img class="lazy lazyload"
+                                data-original="https://cdnv2.tgdd.vn/webmwg/2024/ContentMwg/images/icon_zalo.png"
+                                data-src="https://cdnv2.tgdd.vn/webmwg/2024/ContentMwg/images/icon_zalo.png" alt="zalo"
+                                width="18" height="18" loading="lazy">
+                            Zalo TGDĐ
+                        </a>
+                    </div>
+                    <div class="f-certify">
+                        <a rel="nofollow" href="http://online.gov.vn/Home/WebDetails/20090" target="_blank"
+                            aria-label="logo congthuong">
+                            <i class="icon-congthuong"></i>
+                        </a>
+                        <a rel="nofollow" href="/tos#giai-quyet-khieu-nai" target="_blank" aria-label="logo khieunai">
+                            <i class="icon-khieunai"></i>
+                        </a>
+                        <a rel="nofollow" class="dmca-badge"
+                            href="https://www.dmca.com/Protection/Status.aspx?ID=5b62e759-2a0c-4d86-b972-af903bfbc89d"
+                            target="_blank" aria-label="logo protected">
+                            <i class="icon-protected"></i>
+                        </a>
+                    </div>
+                </div>
+            </section>
+            <div class="copyright">
+                <section>
+                    <p>
+                        © 2018. Công Ty Cổ Phần Đầu Tư Điện Máy Xanh. GPDKKD: 0303217354 do sở KH & ĐT TP.HCM cấp ngày
+                        02/01/2007. GPMXH: 21/GP-BTTTT do Bộ Thông Tin và Truyền Thông cấp ngày 11/01/2021.<br />
+                        Địa chỉ: 128 Trần Quang Khải, P.Tân Định, TP. Hồ Chí Minh. Địa chỉ liên hệ và gửi chứng từ: Lô
+                        T2-1.2, Đường D1, P.Tăng Nhơn Phú, TP.Hồ Chí Minh. Điện thoại: 028 38125960. Email:
+                        hotrotmdt@thegioididong.com.
+                        Chịu trách nhiệm nội dung: Huỳnh Văn Tốt. Đại diện ủy quyền giải quyết các vấn đề liên quan bảo
+                        vệ
+                        quyền lợi người tiêu dùng: Huỳnh Văn Tốt. Email: hotrotmdt@thegioididong.com. <a rel="nofollow"
+                            href="/thoa-thuan-su-dung-trang-mxh">Xem chÃ­nh sÃ¡ch sá»­ dá»¥ng</a>
+
+                    </p>
+                </section>
+            </div>
+        </footer>
+
+        <script th:if="${!isLocalhost}"
+            src="//cdn.tgdd.vn/mwgcart/mwgcore/js/bundle/globalTGDD_V2.min.v202602020750.js"
+            type="text/javascript"></script>
+
+        <script src="/js/config.js" type="text/javascript"></script>
+
+        <script th:if="${!isLocalhost}"
+            async="async" defer="defer"
+            src="//cdn.tgdd.vn/mwgcart/mwgcore/js/bundle/homev3/homeTGDD.min.v202601290530.js"
+            type="text/javascript"></script>
+        <script th:if="${!isLocalhost}"
+            async="async" defer="defer"
+            src="//cdn.tgdd.vn/mwgcart/mwgcore/js/bundle/homeGTM_V2.min.v202511200210.js"
+            type="text/javascript"></script>
+
+
+
+        <div id="copy-toast-detail" class="copy-toast-detail hide">
+            <span class="icon">!</span>
+            <span class="text">Sao chÃ©p thÃ nh cÃ´ng!</span>
+        </div>
+
+</body>
+
+</html>
+

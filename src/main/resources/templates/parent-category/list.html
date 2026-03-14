@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+    th:replace="~{layout :: html(pageTitle='Quản lý danh mục cha - Thế Giới Di Động')}" lang="vi">
+
+<body>
+    <div th:fragment="content">
+        <style>
+            .container {
+                max-width: 800px;
+                margin: 20px auto;
+                padding: 0 15px;
+            }
+
+            .header {
+                background: #f8f9fa;
+                padding: 20px;
+                border-radius: 10px;
+                margin-bottom: 20px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .table {
+                width: 100%;
+                border-collapse: collapse;
+                background: white;
+                border-radius: 10px;
+                overflow: hidden;
+                box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            }
+
+            .table th,
+            .table td {
+                padding: 15px;
+                text-align: left;
+                border-bottom: 1px solid #eee;
+            }
+
+            .table th {
+                background: #333;
+                color: white;
+            }
+
+            .btn {
+                padding: 8px 15px;
+                border-radius: 5px;
+                text-decoration: none;
+                color: white;
+                font-weight: bold;
+                display: inline-block;
+            }
+
+            .btn-add {
+                background: #28a745;
+            }
+
+            .btn-edit {
+                background: #ffc107;
+                color: black;
+            }
+
+            .btn-delete {
+                background: #dc3545;
+            }
+
+            .alert {
+                padding: 15px;
+                border-radius: 5px;
+                margin-bottom: 20px;
+            }
+
+            .alert-success {
+                background: #d4edda;
+                color: #155724;
+            }
+
+            .alert-danger {
+                background: #f8d7da;
+                color: #721c24;
+            }
+        </style>
+
+        <div class="container">
+            <div class="header">
+                <h1><i class="fas fa-sitemap"></i> Quản lý danh mục cha</h1>
+                <div>
+                    <a href="/categories" class="btn" style="background: #17a2b8; margin-right: 10px;">
+                        <i class="fas fa-arrow-left"></i> Quay lại
+                    </a>
+                    <a href="/parent-categories/add" class="btn btn-add">
+                        <i class="fas fa-plus"></i> Thêm mới
+                    </a>
+                </div>
+            </div>
+
+            <div th:if="${success}" class="alert alert-success">
+                <i class="fas fa-check-circle"></i> <span th:text="${success}"></span>
+            </div>
+            <div th:if="${error}" class="alert alert-danger">
+                <i class="fas fa-exclamation-circle"></i> <span th:text="${error}"></span>
+            </div>
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th style="width: 80px;">ID</th>
+                        <th>Tên danh mục cha</th>
+                        <th style="width: 180px; text-align: center;">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="p : ${parentCategories}">
+                        <td th:text="${p.id}"></td>
+                        <td th:text="${p.name}" style="font-weight: 600;"></td>
+                        <td style="text-align: center;">
+                            <a th:href="@{/parent-categories/edit/{id}(id=${p.id})}" class="btn btn-edit" title="Sửa">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <a th:href="@{/parent-categories/delete/{id}(id=${p.id})}" class="btn btn-delete"
+                                title="Xóa" onclick="return confirm('Xóa danh mục cha này?')">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+
+</html>

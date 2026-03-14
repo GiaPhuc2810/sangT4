@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html(pageTitle='Sửa danh mục - Thế Giới Di Động')}"
+    lang="vi">
+
+<body>
+    <div th:fragment="content">
+        <style>
+            .container {
+                max-width: 600px;
+                margin: 50px auto;
+                padding: 30px;
+                background: white;
+                border-radius: 15px;
+                box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            }
+
+            .form-group {
+                margin-bottom: 20px;
+            }
+
+            .form-group label {
+                display: block;
+                margin-bottom: 5px;
+                font-weight: bold;
+            }
+
+            .form-group input,
+            .form-group select {
+                width: 100%;
+                padding: 10px;
+                border: 1px solid #ddd;
+                border-radius: 8px;
+            }
+
+            .btn-submit {
+                background: #d70018;
+                color: white;
+                border: none;
+                padding: 12px 30px;
+                border-radius: 25px;
+                cursor: pointer;
+                width: 100%;
+                font-weight: bold;
+            }
+        </style>
+
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                <h1 style="margin: 0; color: #d70018;"><i class="fas fa-edit"></i> Chỉnh sửa danh mục</h1>
+                <a href="/categories" style="text-decoration: none; color: #666;"><i class="fas fa-arrow-left"></i> Quay
+                    lại</a>
+            </div>
+            <form th:action="@{/categories/edit/{id}(id=${category.id})}" th:object="${category}" method="post">
+                <div class="form-group">
+                    <label><i class="fas fa-tag"></i> Tên danh mục:</label>
+                    <input type="text" th:field="*{name}" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-image"></i> Icon URL:</label>
+                    <input type="text" th:field="*{iconUrl}">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-link"></i> Link URL:</label>
+                    <input type="text" th:field="*{linkUrl}">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-list"></i> Danh mục cha:</label>
+                    <select th:field="*{parentCategory}" required>
+                        <option th:each="pc : ${parentCategories}" th:value="${pc.id}" th:text="${pc.name}"
+                            th:selected="${category.parentCategory != null && pc.id == category.parentCategory.id}">
+                        </option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-bookmark"></i> Nhãn (không bắt buộc):</label>
+                    <input type="text" th:field="*{label}">
+                </div>
+                <button type="submit" class="btn-submit"><i class="fas fa-save"></i> Cập nhật danh mục</button>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+    th:replace="~{layout :: html(pageTitle=${product.name} + ' - Chi tiet san pham')}" lang="vi">
+
+<body>
+    <div th:fragment="content">
+        <div style="max-width: 1000px; margin: 0 auto; background: white; border-radius: 15px; padding: 30px; box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);">
+            <div class="row">
+                <div class="col-md-5">
+                    <img th:if="${product.imagePath != null}" th:src="${product.imagePath}" th:alt="${product.name}"
+                        style="width: 100%; max-height: 400px; object-fit: contain; border-radius: 10px; background-color: #f8f8f8; padding: 20px;">
+                    <img th:unless="${product.imagePath != null}" src="https://placehold.co/400x400?text=No+Image"
+                        alt="No Image" style="width: 100%; max-height: 400px; object-fit: contain; border-radius: 10px; background-color: #f8f8f8; padding: 20px;">
+                </div>
+
+                <div class="col-md-7">
+                    <h1 th:text="${product.name}">Ten san pham</h1>
+                    <div style="font-size: 32px; font-weight: bold; color: #d70018; margin-bottom: 10px;"
+                        th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT') + '₫'}"></div>
+
+                    <div th:if="${product.hasActivePromotion()}" style="margin-bottom: 20px;">
+                        <div style="color: #4caf50; font-weight: bold;"
+                            th:text="${'Gia khuyen mai: ' + #numbers.formatDecimal(product.promotionPrice, 0, 'COMMA', 0, 'POINT') + '₫'}"></div>
+                        <div style="color: #666;">Con ap dung cho <span th:text="${product.promotionStock}"></span> san pham.</div>
+                    </div>
+
+                    <p><strong>Danh muc:</strong> <span th:text="${product.category ?: 'Chua phan loai'}"></span></p>
+                    <p><strong>Thuong hieu:</strong> <span th:text="${product.brand ?: 'Chua co thong tin'}"></span></p>
+                    <p><strong>Ton kho:</strong> <span th:text="${product.stock}"></span></p>
+                    <p><strong>Mo ta:</strong> <span th:text="${product.description ?: 'Khong co'}"></span></p>
+
+                    <form th:action="@{/cart/add}" method="post" style="margin: 20px 0;">
+                        <input type="hidden" name="productId" th:value="${product.id}">
+                        <div style="display: flex; align-items: center; margin-bottom: 15px;">
+                            <label style="margin-right: 15px;">So luong:</label>
+                            <input type="number" name="quantity" value="1" min="1"
+                                style="width: 60px; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                        </div>
+                        <button type="submit"
+                            style="background: #fb6e2e; color: white; border: none; padding: 12px 20px; border-radius: 25px;">
+                            Them vao gio hang
+                        </button>
+                    </form>
+
+                    <a th:href="@{/products/edit/{id}(id=${product.id})}" style="margin-right: 10px;"
+                        sec:authorize="hasRole('MANAGER')">Sua san pham</a>
+                    <a href="/products">Quay lai</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
